@@ -1,0 +1,167 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { TICKET_PRIORITIES, TICKET_STATUSES, type Permission, type TicketPriority, type TicketStatus, type User } from '@ticketing/shared';
+import { useApi } from '../../api/client';
+import { ticketsApi, usersApi } from '../../api/endpoints';
+import { useAuth } from '../../auth/AuthContext';
+import { useI18n } from '../../i18n/I18nContext';
+import { useComments } from '../../hooks/useComments';
+import type { TicketRow } from '../../types';
+import StatusBadge from '../../components/StatusBadge';
+import PriorityBadge from '../../components/PriorityBadge';
+import CommentThread from '../../components/CommentThread';
+
+export default function TicketDetail(): JSX.Element {
+  const { id = '' } = useParams<{ id: string }>();
+  const { t } = useI18n();
+  const api = useApi();
+  const navigate = useNavigate();
+  const { hasPermission } = useAuth();
+  const { comments, refresh: refreshComments } = useComments(id, true);
+
+  const [ticket, setTicket] = useState<TicketRow | null>(null);
+  const [agents, setAgents] = useState<User[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async (): Promise<void> => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await ticketsApi.get(api, id);
+      setTicket(data.ticket);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erreur');
+    } finally {
+      setLoading(false);
+    }
+  }, [api, id]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  useEffect(() => {
+    if (hasPermission('user.view' as Permission)) {
+      usersApi.list(api).then((d) => setAgents(d.users)).catch(() => undefined);
+    }
+  }, [api, hasPermission]);
+
+  async function act(fn: () => Promise<{ ticket: TicketRow }>): Promise<void> {
+    setBusy(true);
+    try {
+      const { ticket: updated } = await fn();
+      setTicket(updated);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (loading) return <p className="muted">{t('common.loading')}</p>;
+  if (error || !ticket) return <p className="error-text">{error ?? t('tickets.notFound')}</p>;
+
+  return (
+    <div>
+      <button className="btn btn-ghost btn-sm" onClick={() => navigate(-1)}>
+        ← {t('common.back')}
+      </button>
+
+      <div className="ticket-detail-header">
+        <h1>
+          <span className="ticket-numero">{ticket.numero}</span> {ticket.sujet}
+        </h1>
+        <div className="row">
+          <StatusBadge statut={ticket.statut} />
+          <PriorityBadge priorite={ticket.priorite} />
+        </div>
+      </div>
+
+      <div className="ticket-meta-block">
+        <p><strong>{t('ticketDetail.group')} :</strong> {ticket.group_nom}</p>
+        <p><strong>{t('ticketDetail.demandeur')} :</strong> {ticket.demandeur_nom} ({ticket.demandeur_email})</p>
+        <p>
+          <strong>{t('ticketDetail.assignedTo')} :</strong>{' '}
+          {ticket.agent_nom ? `${ticket.agent_nom} (${ticket.agent_email})` : t('ticketDetail.unassigned')}
+        </p>
+        <p><strong>{t('common.createdAt')} :</strong> {new Date(ticket.created_at).toLocaleString()}</p>
+        {ticket.sla_deadline && (
+          <p><strong>{t('ticketDetail.sla')} :</strong> {new Date(ticket.sla_deadline).toLocaleString()}</p>
+        )}
+        {ticket.retention_until && (
+          <p><strong>{t('ticketDetail.retention')} :</strong> {new Date(ticket.retention_until).toLocaleDateString()}</p>
+        )}
+      </div>
+
+      <p className="ticket-description">{ticket.description}</p>
+
+      <div className="row actions-bar">
+        {hasPermission('ticket.assign.self' as Permission) && !ticket.agent_id && (
+          <button className="btn btn-primary btn-sm" disabled={busy} onClick={() => void act(() => ticketsApi.assignSelf(api, ticket.id))}>
+            {t('ticketDetail.assignSelf')}
+          </button>
+        )}
+        {hasPermission('ticket.assign.other' as Permission) && agents.length > 0 && (
+          <select
+            className="input input-sm"
+            value=""
+            onChange={(e) => {
+              if (e.target.value) void act(() => ticketsApi.assignOther(api, ticket.id, e.target.value));
+            }}
+          >
+            <option value="">{t('ticketDetail.assignOther')}…</option>
+            {agents.map((u) => (
+              <option key={u.id} value={u.id}>{u.nom}</option>
+            ))}
+          </select>
+        )}
+        {hasPermission('ticket.edit.status' as Permission) && (
+          <select
+            className="input input-sm"
+            value={ticket.statut}
+            onChange={(e) => void act(() => ticketsApi.update(api, ticket.id, { statut: e.target.value as TicketStatus }))}
+          >
+            {TICKET_STATUSES.map((s) => (
+              <option key={s} value={s}>{t(`status.${s}`)}</option>
+            ))}
+          </select>
+        )}
+        {hasPermission('ticket.edit.priority' as Permission) && (
+          <select
+            className="input input-sm"
+            value={ticket.priorite}
+            onChange={(e) => void act(() => ticketsApi.update(api, ticket.id, { priorite: e.target.value as TicketPriority }))}
+          >
+            {TICKET_PRIORITIES.map((p) => (
+              <option key={p} value={p}>{t(`priority.${p}`)}</option>
+            ))}
+          </select>
+        )}
+        {hasPermission('ticket.close' as Permission) && ticket.statut !== 'ferme' && (
+          <button
+            className="btn btn-sm"
+            disabled={busy}
+            onClick={() => window.confirm(t('ticketDetail.confirmClose')) && void act(() => ticketsApi.close(api, ticket.id))}
+          >
+            {t('ticketDetail.closeTicket')}
+          </button>
+        )}
+        {hasPermission('ticket.delete' as Permission) && (
+          <button
+            className="btn btn-danger btn-sm"
+            disabled={busy}
+            onClick={() => {
+              if (window.confirm(t('ticketDetail.confirmDelete'))) {
+                void ticketsApi.remove(api, ticket.id).then(() => navigate('/tickets'));
+              }
+            }}
+          >
+            {t('ticketDetail.deleteTicket')}
+          </button>
+        )}
+      </div>
+
+      <CommentThread comments={comments} ticketId={ticket.id} onChanged={() => void refreshComments()} />
+    </div>
+  );
+}

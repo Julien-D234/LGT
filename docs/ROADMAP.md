@@ -10,6 +10,7 @@
 | 2026-12-09 | Vibe | Sprint 1 livré (PR #3) : socle complet + fix CI (passWithNoTests) |
 | 2026-12-09 | Vibe | Sprint 2 : auth JWT Auth0, RBAC + seed rôles, magic link, guard routes front |
 | 2026-12-09 | Vibe | Sprint 3 livré : back métier complet (tickets, comments, groups, users, roles, audit) + 26 tests unitaires |
+| 2026-12-09 | Vibe | Sprint 4 livré : front complet (pages, composants, hooks, i18n FR/EN) — PR en revue |
 
 ---
 
@@ -43,15 +44,16 @@
 - [x] Tests unitaires (Vitest) pour chaque module
 
 ### Sprint 4 — Front complet
-- [ ] Pages : Login, Dashboard, Tickets (liste + filtres + recherche)
-- [ ] Page TicketDetail (timeline, commentaires, PJ, assignation)
-- [ ] Page NewTicket (sélection groupe via raccourcis d'URL)
-- [ ] Portail externe MyTickets + MagicLink
-- [ ] Pages Admin : Users, Roles (CRUD + matrice), Groups, Settings (SLA, rétention RGPD)
-- [ ] Composants : TicketList, TicketCard, CommentThread, StatusBadge, PriorityBadge, SearchBar, NotificationBell (SSE), LanguageSwitcher, GroupSelector, Modal
-- [ ] Hooks React (useTickets, useAuth, useSSE...)
-- [ ] i18n FR/EN complet (`fr.json`, `en.json`)
-- [ ] Client HTTP front + gestion erreurs
+- [x] Pages : Login, Dashboard (stats + récents), Tickets (liste + filtres + recherche + pagination)
+- [x] Page TicketDetail (timeline commentaires, assignation self/other, statut/priorité, close, delete)
+- [x] Page NewTicket (sélection groupe via raccourcis d'URL `/new/:groupSlug`)
+- [x] Portail externe MyTickets + MagicLink (`/t/:token`)
+- [x] Pages Admin : Users (CRUD + rôles par groupe), Roles (CRUD + matrice permissions), Groups (CRUD)
+- [ ] Page Admin Settings (SLA, rétention RGPD) ⚠️ aucun endpoint `/api/settings` côté back (à livrer avec le back)
+- [x] Composants : TicketList, TicketCard, CommentThread, StatusBadge, PriorityBadge, SearchBar, NotificationBell (SSE), LanguageSwitcher, GroupSelector, Modal
+- [x] Hooks React (useTickets, useAuth, useComments, useGroups, useSSE)
+- [x] i18n FR/EN complet (`fr.json`, `en.json`)
+- [x] Client HTTP front + gestion erreurs (ApiError typée)
 
 ### Sprint 5 — Intégrations externes
 - [ ] Brevo envoi (confirmation, notifications email) ⚠️ config Brevo requise

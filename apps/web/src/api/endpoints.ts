@@ -1,0 +1,109 @@
+import type { Permission, TicketPriority, TicketStatus } from '@ticketing/shared';
+import type { AuditRow, CommentRow, MagicVerify, RolesList, TicketRow, UserWithRoles } from '../types';
+import type { Group, Role, User } from '@ticketing/shared';
+import { apiFetch } from './client';
+
+export type Api = <T>(path: string, init?: RequestInit) => Promise<T>;
+
+export function buildQueryString(params: object): string {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (typeof value === 'string' && value !== '') search.set(key, value);
+    else if (typeof value === 'number') search.set(key, String(value));
+  }
+  const str = search.toString();
+  return str.length > 0 ? `?${str}` : '';
+}
+
+function json(init: RequestInit | undefined, body: unknown): RequestInit {
+  return { ...init, body: JSON.stringify(body) };
+}
+
+export interface TicketFilters {
+  q?: string;
+  statut?: TicketStatus | '';
+  priorite?: TicketPriority | '';
+  groupId?: string;
+  agentId?: string;
+  page?: number;
+  limit?: number;
+}
+
+export const authApi = {
+  me: (api: Api) => api<{ user: User; permissions: Permission[] }>('/auth/me'),
+};
+
+export const ticketsApi = {
+  list: (api: Api, filters: TicketFilters) =>
+    api<{ tickets: TicketRow[]; total: number; page: number; limit: number }>(
+      `/tickets${buildQueryString(filters)}`,
+    ),
+  get: (api: Api, id: string) => api<{ ticket: TicketRow }>(`/tickets/${id}`),
+  create: (
+    api: Api,
+    body: { sujet: string; description: string; priorite: TicketPriority; groupId: string; categoryId?: string },
+  ) => api<{ ticket: TicketRow }>('/tickets', json(undefined, body)),
+  update: (
+    api: Api,
+    id: string,
+    body: { sujet?: string; description?: string; statut?: TicketStatus; priorite?: TicketPriority; categoryId?: string | null },
+  ) => api<{ ticket: TicketRow }>(`/tickets/${id}`, json({ method: 'PATCH' }, body)),
+  assignSelf: (api: Api, id: string) =>
+    api<{ ticket: TicketRow }>(`/tickets/${id}/assign`, { method: 'POST' }),
+  assignOther: (api: Api, id: string, agentId: string) =>
+    api<{ ticket: TicketRow }>(`/tickets/${id}/assign/${agentId}`, { method: 'POST' }),
+  close: (api: Api, id: string) => api<{ ticket: TicketRow }>(`/tickets/${id}/close`, { method: 'POST' }),
+  remove: (api: Api, id: string) => api<void>(`/tickets/${id}`, { method: 'DELETE' }),
+};
+
+export const commentsApi = {
+  list: (api: Api, ticketId: string, internal = false) =>
+    api<{ comments: CommentRow[] }>(`/comments/ticket/${ticketId}${internal ? '?internal=true' : ''}`),
+  add: (api: Api, ticketId: string, contenu: string, isPublic: boolean) =>
+    api<{ comment: CommentRow }>(`/comments/ticket/${ticketId}`, json({ method: 'POST' }, { contenu, isPublic })),
+  update: (api: Api, id: string, contenu: string) =>
+    api<{ comment: CommentRow }>(`/comments/${id}`, json({ method: 'PATCH' }, { contenu })),
+  remove: (api: Api, id: string) => api<void>(`/comments/${id}`, { method: 'DELETE' }),
+};
+
+export const groupsApi = {
+  list: (api: Api) => api<{ groups: Group[] }>('/groups'),
+  create: (api: Api, body: { nom: string; slug: string; emailInbound?: string }) =>
+    api<{ group: Group }>('/groups', json({ method: 'POST' }, body)),
+  update: (api: Api, id: string, body: { nom?: string; emailInbound?: string | null }) =>
+    api<{ group: Group }>(`/groups/${id}`, json({ method: 'PATCH' }, body)),
+  remove: (api: Api, id: string) => api<void>(`/groups/${id}`, { method: 'DELETE' }),
+};
+
+export const usersApi = {
+  list: (api: Api) => api<{ users: User[] }>('/users'),
+  get: (api: Api, id: string) => api<{ user: UserWithRoles }>(`/users/${id}`),
+  create: (api: Api, body: { email: string; nom: string; langue: 'fr' | 'en' }) =>
+    api<{ user: User }>('/users', json({ method: 'POST' }, body)),
+  update: (api: Api, id: string, body: { nom?: string; langue?: 'fr' | 'en' }) =>
+    api<{ user: User }>(`/users/${id}`, json({ method: 'PATCH' }, body)),
+  addRole: (api: Api, id: string, groupId: string, roleId: string) =>
+    api<{ roles: UserWithRoles['roles'] }>(`/users/${id}/roles`, json({ method: 'POST' }, { groupId, roleId })),
+  removeRole: (api: Api, id: string, groupId: string, roleId: string) =>
+    api<void>(`/users/${id}/roles/${groupId}/${roleId}`, { method: 'DELETE' }),
+  remove: (api: Api, id: string) => api<void>(`/users/${id}`, { method: 'DELETE' }),
+};
+
+export const rolesApi = {
+  list: (api: Api) => api<RolesList>('/roles'),
+  create: (api: Api, body: { nom: string; description?: string; permissions: Permission[] }) =>
+    api<{ role: Role }>('/roles', json({ method: 'POST' }, body)),
+  update: (api: Api, id: string, body: { nom?: string; description?: string | null; permissions?: Permission[] }) =>
+    api<{ role: Role }>(`/roles/${id}`, json({ method: 'PATCH' }, body)),
+  remove: (api: Api, id: string) => api<void>(`/roles/${id}`, { method: 'DELETE' }),
+};
+
+export const auditApi = {
+  list: (api: Api, params: Record<string, string | number | undefined>) =>
+    api<{ logs: AuditRow[]; total: number; page: number; limit: number }>(`/audit${buildQueryString(params)}`),
+};
+
+export const magicApi = {
+  verify: (token: string) =>
+    apiFetch<MagicVerify>(`/magic/verify?token=${encodeURIComponent(token)}`),
+};
