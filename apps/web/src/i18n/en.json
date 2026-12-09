@@ -1,0 +1,171 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "error": "An error occurred",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "search": "Search",
+    "actions": "Actions",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "confirm": "Confirm",
+    "back": "Back",
+    "page": "Page",
+    "of": "of",
+    "results": "results",
+    "noResults": "No results",
+    "required": "Required field",
+    "createdAt": "Created on"
+  },
+  "nav": {
+    "appName": "LGT — Ticketing",
+    "dashboard": "Dashboard",
+    "tickets": "Tickets",
+    "myTickets": "My tickets",
+    "newTicket": "New ticket",
+    "admin": "Admin",
+    "users": "Users",
+    "roles": "Roles",
+    "groups": "Groups",
+    "login": "Login",
+    "logout": "Log out"
+  },
+  "login": {
+    "title": "LGT — Ticketing",
+    "subtitle": "Sign in to access your tickets.",
+    "connect": "Sign in",
+    "connecting": "Loading…"
+  },
+  "dashboard": {
+    "welcome": "Welcome",
+    "total": "Total",
+    "open": "Open",
+    "inProgress": "In progress",
+    "resolved": "Resolved",
+    "recentTickets": "Recent tickets",
+    "noTickets": "No tickets yet.",
+    "viewAll": "View all tickets"
+  },
+  "tickets": {
+    "title": "Tickets",
+    "new": "New ticket",
+    "searchPlaceholder": "Search (subject, description, number)…",
+    "filterStatus": "Status",
+    "filterPriority": "Priority",
+    "filterGroup": "Group",
+    "reset": "Reset",
+    "notFound": "Ticket not found",
+    "forbidden": "Access denied to this ticket"
+  },
+  "ticketDetail": {
+    "assignSelf": "Take ownership",
+    "assignOther": "Reassign to",
+    "assignedTo": "Assigned to",
+    "unassigned": "Unassigned",
+    "demandeur": "Requester",
+    "changeStatus": "Change status",
+    "changePriority": "Change priority",
+    "closeTicket": "Close ticket",
+    "deleteTicket": "Delete ticket",
+    "confirmClose": "Close this ticket?",
+    "confirmDelete": "Permanently delete this ticket?",
+    "comments": "Comments",
+    "addComment": "Add a comment",
+    "commentPlaceholder": "Your comment…",
+    "send": "Send",
+    "public": "Public",
+    "internal": "Internal",
+    "editComment": "Edit",
+    "deleteComment": "Delete",
+    "noComments": "No comments yet.",
+    "sla": "SLA deadline",
+    "retention": "Retain until",
+    "group": "Group"
+  },
+  "newTicket": {
+    "title": "New ticket",
+    "sujet": "Subject",
+    "description": "Description",
+    "priorite": "Priority",
+    "group": "Group",
+    "selectGroup": "Select a group",
+    "submit": "Create ticket",
+    "creating": "Creating…"
+  },
+  "myTickets": {
+    "title": "My tickets",
+    "empty": "You have not created any ticket yet."
+  },
+  "admin": {
+    "users": {
+      "title": "Users",
+      "add": "Add a user",
+      "email": "Email",
+      "nom": "Name",
+      "langue": "Language",
+      "roles": "Roles",
+      "noRoles": "No roles",
+      "addRole": "Add a role",
+      "selectGroup": "Group",
+      "selectRole": "Role",
+      "confirmDelete": "Delete this user?",
+      "noUsers": "No users."
+    },
+    "roles": {
+      "title": "Roles",
+      "add": "Add a role",
+      "nom": "Name",
+      "description": "Description",
+      "permissions": "Permissions",
+      "system": "System role (protected)",
+      "confirmDelete": "Delete this role?",
+      "noRoles": "No roles."
+    },
+    "groups": {
+      "title": "Groups",
+      "add": "Add a group",
+      "nom": "Name",
+      "slug": "Slug",
+      "emailInbound": "Inbound email",
+      "confirmDelete": "Delete this group?",
+      "noGroups": "No groups."
+    }
+  },
+  "magic": {
+    "title": "External access",
+    "invalid": "Invalid or expired link",
+    "connectedAs": "Signed in as",
+    "yourTickets": "Your tickets",
+    "noTickets": "No tickets linked to this link."
+  },
+  "status": {
+    "nouveau": "New",
+    "ouvert": "Open",
+    "en_cours": "In progress",
+    "en_attente": "On hold",
+    "resolu": "Resolved",
+    "ferme": "Closed"
+  },
+  "priority": {
+    "basse": "Low",
+    "normale": "Normal",
+    "haute": "High",
+    "critique": "Critical"
+  },
+  "lang": {
+    "fr": "Français",
+    "en": "English"
+  },
+  "notifications": {
+    "bell": "Notifications"
+  },
+  "errors": {
+    "forbidden": "Access denied",
+    "notFound": "Resource not found",
+    "generic": "Something went wrong, please try again."
+  }
+}

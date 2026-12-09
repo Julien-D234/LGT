@@ -1,0 +1,171 @@
+{
+  "common": {
+    "loading": "Chargement…",
+    "error": "Une erreur est survenue",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "search": "Rechercher",
+    "actions": "Actions",
+    "all": "Tous",
+    "yes": "Oui",
+    "no": "Non",
+    "confirm": "Confirmer",
+    "back": "Retour",
+    "page": "Page",
+    "of": "sur",
+    "results": "résultats",
+    "noResults": "Aucun résultat",
+    "required": "Champ requis",
+    "createdAt": "Créé le"
+  },
+  "nav": {
+    "appName": "LGT — Ticketing",
+    "dashboard": "Dashboard",
+    "tickets": "Tickets",
+    "myTickets": "Mes tickets",
+    "newTicket": "Nouveau ticket",
+    "admin": "Administration",
+    "users": "Utilisateurs",
+    "roles": "Rôles",
+    "groups": "Groupes",
+    "login": "Connexion",
+    "logout": "Se déconnecter"
+  },
+  "login": {
+    "title": "LGT — Ticketing",
+    "subtitle": "Connectez-vous pour accéder à vos tickets.",
+    "connect": "Se connecter",
+    "connecting": "Chargement…"
+  },
+  "dashboard": {
+    "welcome": "Bienvenue",
+    "total": "Total",
+    "open": "Ouverts",
+    "inProgress": "En cours",
+    "resolved": "Résolus",
+    "recentTickets": "Tickets récents",
+    "noTickets": "Aucun ticket pour le moment.",
+    "viewAll": "Voir tous les tickets"
+  },
+  "tickets": {
+    "title": "Tickets",
+    "new": "Nouveau ticket",
+    "searchPlaceholder": "Rechercher (sujet, description, numéro)…",
+    "filterStatus": "Statut",
+    "filterPriority": "Priorité",
+    "filterGroup": "Groupe",
+    "reset": "Réinitialiser",
+    "notFound": "Ticket non trouvé",
+    "forbidden": "Accès refusé à ce ticket"
+  },
+  "ticketDetail": {
+    "assignSelf": "Prendre en charge",
+    "assignOther": "Réassigner à",
+    "assignedTo": "Assigné à",
+    "unassigned": "Non assigné",
+    "demandeur": "Demandeur",
+    "changeStatus": "Changer le statut",
+    "changePriority": "Changer la priorité",
+    "closeTicket": "Clôturer le ticket",
+    "deleteTicket": "Supprimer le ticket",
+    "confirmClose": "Clôturer ce ticket ?",
+    "confirmDelete": "Supprimer définitivement ce ticket ?",
+    "comments": "Commentaires",
+    "addComment": "Ajouter un commentaire",
+    "commentPlaceholder": "Votre commentaire…",
+    "send": "Envoyer",
+    "public": "Public",
+    "internal": "Interne",
+    "editComment": "Modifier",
+    "deleteComment": "Supprimer",
+    "noComments": "Aucun commentaire pour le moment.",
+    "sla": "Deadline SLA",
+    "retention": "Conservation jusqu’au",
+    "group": "Groupe"
+  },
+  "newTicket": {
+    "title": "Nouveau ticket",
+    "sujet": "Sujet",
+    "description": "Description",
+    "priorite": "Priorité",
+    "group": "Groupe",
+    "selectGroup": "Sélectionnez un groupe",
+    "submit": "Créer le ticket",
+    "creating": "Création…"
+  },
+  "myTickets": {
+    "title": "Mes tickets",
+    "empty": "Vous n’avez pas encore créé de ticket."
+  },
+  "admin": {
+    "users": {
+      "title": "Utilisateurs",
+      "add": "Ajouter un utilisateur",
+      "email": "Email",
+      "nom": "Nom",
+      "langue": "Langue",
+      "roles": "Rôles",
+      "noRoles": "Aucun rôle",
+      "addRole": "Ajouter un rôle",
+      "selectGroup": "Groupe",
+      "selectRole": "Rôle",
+      "confirmDelete": "Supprimer cet utilisateur ?",
+      "noUsers": "Aucun utilisateur."
+    },
+    "roles": {
+      "title": "Rôles",
+      "add": "Ajouter un rôle",
+      "nom": "Nom",
+      "description": "Description",
+      "permissions": "Permissions",
+      "system": "Rôle système (protégé)",
+      "confirmDelete": "Supprimer ce rôle ?",
+      "noRoles": "Aucun rôle."
+    },
+    "groups": {
+      "title": "Groupes",
+      "add": "Ajouter un groupe",
+      "nom": "Nom",
+      "slug": "Slug",
+      "emailInbound": "Email inbound",
+      "confirmDelete": "Supprimer ce groupe ?",
+      "noGroups": "Aucun groupe."
+    }
+  },
+  "magic": {
+    "title": "Accès externe",
+    "invalid": "Lien invalide ou expiré",
+    "connectedAs": "Connecté en tant que",
+    "yourTickets": "Vos tickets",
+    "noTickets": "Aucun ticket associé à ce lien."
+  },
+  "status": {
+    "nouveau": "Nouveau",
+    "ouvert": "Ouvert",
+    "en_cours": "En cours",
+    "en_attente": "En attente",
+    "resolu": "Résolu",
+    "ferme": "Fermé"
+  },
+  "priority": {
+    "basse": "Basse",
+    "normale": "Normale",
+    "haute": "Haute",
+    "critique": "Critique"
+  },
+  "lang": {
+    "fr": "Français",
+    "en": "English"
+  },
+  "notifications": {
+    "bell": "Notifications"
+  },
+  "errors": {
+    "forbidden": "Accès refusé",
+    "notFound": "Ressource non trouvée",
+    "generic": "Une erreur est survenue, veuillez réessayer."
+  }
+}

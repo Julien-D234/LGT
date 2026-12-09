@@ -34,11 +34,11 @@ export async function apiFetch<T>(path: string, init?: RequestInit, token?: stri
   return (await res.json()) as T;
 }
 
-export function useApi(): (path: string, init?: RequestInit) => Promise<unknown> {
+export function useApi(): <T>(path: string, init?: RequestInit) => Promise<T> {
   const { getAccessTokenSilently } = useAuth0();
 
-  return async (path: string, init?: RequestInit) => {
+  return async <T>(path: string, init?: RequestInit): Promise<T> => {
     const token = await getAccessTokenSilently();
-    return apiFetch(path, init, token);
+    return apiFetch<T>(path, init, token);
   };
 }
