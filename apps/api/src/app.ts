@@ -7,6 +7,12 @@ import { rateLimit } from './middleware/rateLimit';
 import { auditMiddleware } from './middleware/audit';
 import { authRouter } from './modules/auth';
 import { magicLinkRouter } from './modules/magicLink';
+import { ticketsRouter } from './modules/tickets';
+import { commentsRouter } from './modules/comments';
+import { groupsRouter } from './modules/groups';
+import { usersRouter } from './modules/users';
+import { rolesRouter } from './modules/roles';
+import { auditRouter } from './modules/audit';
 
 export function createApp(): express.Application {
   const app = express();
@@ -29,6 +35,12 @@ export function createApp(): express.Application {
   app.use('/api', auditMiddleware);
   app.use('/api/auth', authRouter);
   app.use('/api/magic', magicLinkRouter);
+  app.use('/api/tickets', ticketsRouter);
+  app.use('/api/comments', commentsRouter);
+  app.use('/api/groups', groupsRouter);
+  app.use('/api/users', usersRouter);
+  app.use('/api/roles', rolesRouter);
+  app.use('/api/audit', auditRouter);
 
   app.use('/api', notFoundHandler);
   app.use(errorHandler);
