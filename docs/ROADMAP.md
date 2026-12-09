@@ -7,18 +7,19 @@
 | 2025-01-XX | Vibe | Création initiale de la roadmap (MVP + V1.1 + V1.2 + V2) |
 | 2025-01-XX | Vibe | Auth MVP : email + mdp Auth0 (SSO/OIDC reporté en V1.1+) |
 | 2025-01-XX | Vibe | Refonte en sprints (dev IA) : suppression des délais, découpage en 6 sprints MVP |
+| 2026-12-09 | Vibe | Sprint 1 livré (PR #3) : socle complet + fix CI (passWithNoTests) |
 
 ---
 
 ## MVP — Fondations (6 sprints, dev IA)
 
 ### Sprint 1 — Socle complet
-- [ ] Types shared complets (`packages/shared/src/types/`, `constants/`)
-- [ ] Schéma SQL complet (9 tables + index + contraintes) + système de migrations
-- [ ] API skeleton (Express + config + helmet + cors + errorHandler)
-- [ ] Front skeleton (Vite + React Router + Auth0 provider)
-- [ ] Docker Compose PostgreSQL fonctionnel
-- [ ] CI GitHub Actions (lint + build + test)
+- [x] Types shared complets (`packages/shared/src/types/`, `constants/`)
+- [x] Schéma SQL complet (13 tables + index + contraintes) + système de migrations
+- [x] API skeleton (Express + config + helmet + cors + errorHandler)
+- [x] Front skeleton (Vite + React Router + Auth0 provider)
+- [x] Docker Compose PostgreSQL fonctionnel
+- [x] CI GitHub Actions (lint + build + test)
 
 ### Sprint 2 — Auth + Sécurité + RBAC
 - [ ] Auth middleware JWT Auth0
