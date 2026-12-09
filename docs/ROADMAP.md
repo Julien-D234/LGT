@@ -6,49 +6,70 @@
 |---|---|---|
 | 2025-01-XX | Vibe | Création initiale de la roadmap (MVP + V1.1 + V1.2 + V2) |
 | 2025-01-XX | Vibe | Auth MVP : email + mdp Auth0 (SSO/OIDC reporté en V1.1+) |
+| 2025-01-XX | Vibe | Refonte en sprints (dev IA) : suppression des délais, découpage en 6 sprints MVP |
 
 ---
 
-## MVP — Fondations (8–12 semaines)
+## MVP — Fondations (6 sprints, dev IA)
 
-### Infra & socle
-- [ ] Initialiser le projet (npm install, workspaces fonctionnels)
-- [ ] Docker Compose PostgreSQL + migration du schéma initial
-- [ ] Config Auth0 (realm UE, Database Connection email+mdp, 2FA Admin/N2)
-- [ ] Config Brevo (envoi + inbound webhook)
-- [ ] CI/CD de base (lint, test, build)
+### Sprint 1 — Socle complet
+- [ ] Types shared complets (`packages/shared/src/types/`, `constants/`)
+- [ ] Schéma SQL complet (9 tables + index + contraintes) + système de migrations
+- [ ] API skeleton (Express + config + helmet + cors + errorHandler)
+- [ ] Front skeleton (Vite + React Router + Auth0 provider)
+- [ ] Docker Compose PostgreSQL fonctionnel
+- [ ] CI GitHub Actions (lint + build + test)
 
-### Back — core
-- [ ] Entités & migrations (User, Group, Ticket, Comment, Attachment, Role, AuditLog, MagicToken)
-- [ ] Auth middleware (JWT Auth0 + magic link)
-- [ ] RBAC middleware (permissions granulaires par rôle/groupe)
+### Sprint 2 — Auth + Sécurité + RBAC
+- [ ] Auth middleware JWT Auth0
+- [ ] RBAC middleware + seed rôles (Demandeur, Agent N1, Agent N2, Admin)
+- [ ] Audit middleware (log des actions)
+- [ ] Sécurité : helmet, rate limiting, security headers
+- [ ] Page Login front + guard routes
+- [ ] Magic link (génération JWT signé + vérification)
+- [ ] Config Auth0 (realm UE, Database Connection email+mdp, 2FA Admin/N2) ⚠️ action humaine
+
+### Sprint 3 — Back métier complet
 - [ ] Module tickets (CRUD, statuts, priorités, assign-self, assign-other)
 - [ ] Module comments (public/interne)
-- [ ] Module email inbound (routage par adresse → groupe) + outbound
-- [ ] Module notifications SSE
+- [ ] Module groups
+- [ ] Module users
+- [ ] Module roles (CRUD + matrice permissions)
 - [ ] Recherche full-text PostgreSQL + filtres
-- [ ] Module audit log
-- [ ] Rate limiting + helmet + sécurité headers
+- [ ] Module audit log (read)
+- [ ] Tests unitaires (Vitest) pour chaque module
 
-### Front — core
-- [ ] Setup Vite + React Router + Auth0 provider
+### Sprint 4 — Front complet
 - [ ] Pages : Login, Dashboard, Tickets (liste + filtres + recherche)
 - [ ] Page TicketDetail (timeline, commentaires, PJ, assignation)
-- [ ] Page NewTicket (avec sélection groupe via raccourcis d'URL)
+- [ ] Page NewTicket (sélection groupe via raccourcis d'URL)
 - [ ] Portail externe MyTickets + MagicLink
-- [ ] Composants : TicketList, CommentThread, badges, NotificationBell (SSE), LanguageSwitcher
-- [ ] i18n FR/EN
-- [ ] Admin : Users, Roles (CRUD + matrice), Groups, Settings (SLA, rétention RGPD)
+- [ ] Pages Admin : Users, Roles (CRUD + matrice), Groups, Settings (SLA, rétention RGPD)
+- [ ] Composants : TicketList, TicketCard, CommentThread, StatusBadge, PriorityBadge, SearchBar, NotificationBell (SSE), LanguageSwitcher, GroupSelector, Modal
+- [ ] Hooks React (useTickets, useAuth, useSSE...)
+- [ ] i18n FR/EN complet (`fr.json`, `en.json`)
+- [ ] Client HTTP front + gestion erreurs
 
-### RGPD
-- [ ] AuditLog fonctionnel et immutable
-- [ ] Conservation auto désactivable + date personnalisable
-- [ ] Droit d'export / effacement manuel
+### Sprint 5 — Intégrations externes
+- [ ] Brevo envoi (confirmation, notifications email) ⚠️ config Brevo requise
+- [ ] Brevo inbound webhook (parse email → création ticket)
+- [ ] Routage par adresse `Delivered-To` → groupe
+- [ ] Threading email (`Message-ID` / `In-Reply-To`)
+- [ ] Module notifications SSE (back + front)
+- [ ] Module attachments (upload + stockage S3/local)
+
+### Sprint 6 — RGPD, polish & recette
+- [ ] AuditLog immutable (trigger DB PostgreSQL)
+- [ ] Conservation auto désactivable + date personnalisable par ticket
+- [ ] Droit d'export / effacement manuel (RGPD)
 - [ ] Chiffrement au repos + TLS
+- [ ] Tests d'intégration E2E (scénario complet)
+- [ ] Documentation finale (README, déploiement, runbook)
+- [ ] Review sécurité humaine (vérification `docs/SECURITE.md`)
 
 ---
 
-## V1.1 (+4 semaines)
+## V1.1
 
 - [ ] SSO entreprise Auth0 (OIDC/SAML)
 - [ ] Intégration Microsoft Teams (bot `/ticket`, notifications canal)
@@ -58,7 +79,7 @@
 
 - [ ] Traduction automatique des tickets (DeepL API)
 
-## V2 (+6–8 semaines)
+## V2
 
 - [ ] Base de connaissances (KBArticle, visibilité par groupe)
 - [ ] Rapports & statistiques (tableaux de bord, export CSV/PDF)
