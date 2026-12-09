@@ -8,6 +8,7 @@
 | 2025-01-XX | Vibe | Auth MVP : email + mdp Auth0 (SSO/OIDC reporté en V1.1+) |
 | 2025-01-XX | Vibe | Refonte en sprints (dev IA) : suppression des délais, découpage en 6 sprints MVP |
 | 2026-12-09 | Vibe | Sprint 1 livré (PR #3) : socle complet + fix CI (passWithNoTests) |
+| 2026-12-09 | Vibe | Sprint 2 : auth JWT Auth0, RBAC + seed rôles, magic link, guard routes front |
 
 ---
 
@@ -22,12 +23,12 @@
 - [x] CI GitHub Actions (lint + build + test)
 
 ### Sprint 2 — Auth + Sécurité + RBAC
-- [ ] Auth middleware JWT Auth0
-- [ ] RBAC middleware + seed rôles (Demandeur, Agent N1, Agent N2, Admin)
-- [ ] Audit middleware (log des actions)
-- [ ] Sécurité : helmet, rate limiting, security headers
-- [ ] Page Login front + guard routes
-- [ ] Magic link (génération JWT signé + vérification)
+- [x] Auth middleware JWT Auth0
+- [x] RBAC middleware + seed rôles (Demandeur, Agent N1, Agent N2, Admin)
+- [x] Audit middleware (log des actions)
+- [x] Sécurité : helmet, rate limiting, security headers
+- [x] Page Login front + guard routes
+- [x] Magic link (génération JWT signé + vérification)
 - [ ] Config Auth0 (realm UE, Database Connection email+mdp, 2FA Admin/N2) ⚠️ action humaine
 
 ### Sprint 3 — Back métier complet

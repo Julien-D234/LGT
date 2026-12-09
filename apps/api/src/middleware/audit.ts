@@ -6,7 +6,7 @@ export async function auditMiddleware(
   _res: Response,
   next: NextFunction,
 ): Promise<void> {
-  const userId = (req as Request & { user?: { sub: string } }).user?.sub;
+  const userId = req.dbUser?.id ?? null;
 
   if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'OPTIONS') {
     try {
