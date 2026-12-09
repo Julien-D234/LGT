@@ -9,6 +9,7 @@
 | 2025-01-XX | Vibe | Refonte en sprints (dev IA) : suppression des délais, découpage en 6 sprints MVP |
 | 2026-12-09 | Vibe | Sprint 1 livré (PR #3) : socle complet + fix CI (passWithNoTests) |
 | 2026-12-09 | Vibe | Sprint 2 : auth JWT Auth0, RBAC + seed rôles, magic link, guard routes front |
+| 2026-12-09 | Vibe | Sprint 3 livré : back métier complet (tickets, comments, groups, users, roles, audit) + 26 tests unitaires |
 
 ---
 
@@ -32,14 +33,14 @@
 - [ ] Config Auth0 (realm UE, Database Connection email+mdp, 2FA Admin/N2) ⚠️ action humaine
 
 ### Sprint 3 — Back métier complet
-- [ ] Module tickets (CRUD, statuts, priorités, assign-self, assign-other)
-- [ ] Module comments (public/interne)
-- [ ] Module groups
-- [ ] Module users
-- [ ] Module roles (CRUD + matrice permissions)
-- [ ] Recherche full-text PostgreSQL + filtres
-- [ ] Module audit log (read)
-- [ ] Tests unitaires (Vitest) pour chaque module
+- [x] Module tickets (CRUD, statuts, priorités, assign-self, assign-other)
+- [x] Module comments (public/interne)
+- [x] Module groups
+- [x] Module users
+- [x] Module roles (CRUD + matrice permissions)
+- [x] Recherche full-text PostgreSQL + filtres
+- [x] Module audit log (read)
+- [x] Tests unitaires (Vitest) pour chaque module
 
 ### Sprint 4 — Front complet
 - [ ] Pages : Login, Dashboard, Tickets (liste + filtres + recherche)
