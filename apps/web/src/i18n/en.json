@@ -84,7 +84,9 @@
     "noComments": "No comments yet.",
     "sla": "SLA deadline",
     "retention": "Retain until",
-    "group": "Group"
+    "group": "Group",
+    "attachments": "Attachments",
+    "addAttachment": "Add attachment"
   },
   "newTicket": {
     "title": "New ticket",

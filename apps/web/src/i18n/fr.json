@@ -84,7 +84,9 @@
     "noComments": "Aucun commentaire pour le moment.",
     "sla": "Deadline SLA",
     "retention": "Conservation jusqu’au",
-    "group": "Groupe"
+    "group": "Groupe",
+    "attachments": "Pièces jointes",
+    "addAttachment": "Ajouter une pièce jointe"
   },
   "newTicket": {
     "title": "Nouveau ticket",

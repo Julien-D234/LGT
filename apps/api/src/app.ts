@@ -13,6 +13,9 @@ import { groupsRouter } from './modules/groups';
 import { usersRouter } from './modules/users';
 import { rolesRouter } from './modules/roles';
 import { auditRouter } from './modules/audit';
+import { notificationsRouter } from './modules/notifications';
+import { attachmentsRouter } from './modules/attachments';
+import { emailRouter } from './modules/email';
 
 export function createApp(): express.Application {
   const app = express();
@@ -41,6 +44,9 @@ export function createApp(): express.Application {
   app.use('/api/users', usersRouter);
   app.use('/api/roles', rolesRouter);
   app.use('/api/audit', auditRouter);
+  app.use('/api/notifications', notificationsRouter);
+  app.use('/api/attachments', attachmentsRouter);
+  app.use('/api/email', emailRouter);
 
   app.use('/api', notFoundHandler);
   app.use(errorHandler);

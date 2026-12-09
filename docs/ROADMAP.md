@@ -11,6 +11,7 @@
 | 2026-12-09 | Vibe | Sprint 2 : auth JWT Auth0, RBAC + seed rôles, magic link, guard routes front |
 | 2026-12-09 | Vibe | Sprint 3 livré : back métier complet (tickets, comments, groups, users, roles, audit) + 26 tests unitaires |
 | 2026-12-09 | Vibe | Sprint 4 livré (PR #6) : front complet — pages, composants, hooks, i18n FR/EN, 30 tests |
+| 2026-12-09 | Vibe | Sprint 5 : Brevo (envoi + webhook inbound + threading), notifications SSE, attachments upload, 38 tests |
 | 2026-12-09 | Vibe | Sprint 4 livré : front complet (pages, composants, hooks, i18n FR/EN) — PR en revue |
 
 ---
@@ -57,12 +58,12 @@
 - [x] Client HTTP front + gestion erreurs (ApiError typée)
 
 ### Sprint 5 — Intégrations externes
-- [ ] Brevo envoi (confirmation, notifications email) ⚠️ config Brevo requise
-- [ ] Brevo inbound webhook (parse email → création ticket)
-- [ ] Routage par adresse `Delivered-To` → groupe
-- [ ] Threading email (`Message-ID` / `In-Reply-To`)
-- [ ] Module notifications SSE (back + front)
-- [ ] Module attachments (upload + stockage S3/local)
+- [x] Brevo envoi (confirmation, notifications email) ⚠️ config Brevo requise (mode log sans clé API)
+- [x] Brevo inbound webhook (parse email → création ticket) `POST /api/email/webhooks/brevo/inbound`
+- [x] Routage par adresse `Delivered-To` → groupe (`groups.email_inbound`)
+- [x] Threading email (`Message-ID` / `In-Reply-To` → commentaire, migration 003)
+- [x] Module notifications SSE (back `/api/notifications/stream` + front NotificationBell avec token query)
+- [x] Module attachments (upload multer + stockage local `uploads/`, liste/download/delete)
 
 ### Sprint 6 — RGPD, polish & recette
 - [ ] AuditLog immutable (trigger DB PostgreSQL)
