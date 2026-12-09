@@ -2,7 +2,8 @@
 
 ## Authentification
 
-- Auth0 (OIDC) obligatoire pour tous les accès internes — aucun mot de passe stocké localement.
+- Auth0 obligatoire pour tous les accès avec compte. MVP : email + mot de passe (Database Connection Auth0). SSO OIDC/SAML prévu plus tard. Aucun mot de passe stocké localement.
+- 2FA (TOTP) obligatoire pour les rôles Admin et Agent N2.
 - Magic links externes : token signé (JWT) à portée limitée (ses tickets uniquement), expiration 30 jours, révocable.
 
 ## Autorisation

@@ -112,8 +112,8 @@ MagicToken    (id, email, ticket_ids[], token_hash, expire_le, révoqué)
 
 ### Auth0
 
-- Internes : OIDC/SAML
-- Externes avec compte : Database Connection Auth0
+- **MVP** : Database Connection (email + mot de passe) pour tous les utilisateurs avec compte
+- **Plus tard** : SSO entreprise (OIDC/SAML) en V1.1 ou V2
 - 2FA pour Admin et Agent N2
 - Magic link géré côté app (pas Auth0)
 

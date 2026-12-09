@@ -5,6 +5,7 @@
 | Date | Auteur | Modification |
 |---|---|---|
 | 2025-01-XX | Vibe | Création initiale de la roadmap (MVP + V1.1 + V1.2 + V2) |
+| 2025-01-XX | Vibe | Auth MVP : email + mdp Auth0 (SSO/OIDC reporté en V1.1+) |
 
 ---
 
@@ -13,7 +14,7 @@
 ### Infra & socle
 - [ ] Initialiser le projet (npm install, workspaces fonctionnels)
 - [ ] Docker Compose PostgreSQL + migration du schéma initial
-- [ ] Config Auth0 (realm UE, connexions, 2FA Admin/N2)
+- [ ] Config Auth0 (realm UE, Database Connection email+mdp, 2FA Admin/N2)
 - [ ] Config Brevo (envoi + inbound webhook)
 - [ ] CI/CD de base (lint, test, build)
 
@@ -49,6 +50,7 @@
 
 ## V1.1 (+4 semaines)
 
+- [ ] SSO entreprise Auth0 (OIDC/SAML)
 - [ ] Intégration Microsoft Teams (bot `/ticket`, notifications canal)
 - [ ] SLA avancés (alertes deadline, escalade SLA)
 
