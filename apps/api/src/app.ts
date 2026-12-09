@@ -4,6 +4,9 @@ import cors from 'cors';
 import { config } from './config';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { rateLimit } from './middleware/rateLimit';
+import { auditMiddleware } from './middleware/audit';
+import { authRouter } from './modules/auth';
+import { magicLinkRouter } from './modules/magicLink';
 
 export function createApp(): express.Application {
   const app = express();
@@ -22,6 +25,10 @@ export function createApp(): express.Application {
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
   });
+
+  app.use('/api', auditMiddleware);
+  app.use('/api/auth', authRouter);
+  app.use('/api/magic', magicLinkRouter);
 
   app.use('/api', notFoundHandler);
   app.use(errorHandler);
