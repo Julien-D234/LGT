@@ -10,6 +10,7 @@
 | 2026-12-09 | Vibe | Sprint 1 livré (PR #3) : socle complet + fix CI (passWithNoTests) |
 | 2026-12-09 | Vibe | Sprint 2 : auth JWT Auth0, RBAC + seed rôles, magic link, guard routes front |
 | 2026-12-09 | Vibe | Sprint 3 livré : back métier complet (tickets, comments, groups, users, roles, audit) + 26 tests unitaires |
+| 2026-12-09 | Vibe | Sprint 4 livré (PR #6) : front complet — pages, composants, hooks, i18n FR/EN, 30 tests |
 | 2026-12-09 | Vibe | Sprint 4 livré : front complet (pages, composants, hooks, i18n FR/EN) — PR en revue |
 
 ---
