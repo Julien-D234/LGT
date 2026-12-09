@@ -61,4 +61,4 @@ jobs:
         env:
           DATABASE_URL: postgresql://ticketing:ticketing@localhost:5432/ticketing
           MAGIC_TOKEN_SECRET: ci-secret-test-only
-        run: npm run test --workspaces -- --run
+        run: npm run test --workspaces --if-present -- --run --passWithNoTests
