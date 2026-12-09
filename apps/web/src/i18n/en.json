@@ -32,7 +32,9 @@
     "roles": "Roles",
     "groups": "Groups",
     "login": "Login",
-    "logout": "Log out"
+    "logout": "Log out",
+    "settings": "Settings",
+    "myData": "My data"
   },
   "login": {
     "title": "LGT — Ticketing",
@@ -169,5 +171,33 @@
     "forbidden": "Access denied",
     "notFound": "Resource not found",
     "generic": "Something went wrong, please try again."
+  },
+  "adminSettings": {
+    "title": "Administration settings",
+    "saved": "Settings saved.",
+    "purged": "Tickets deleted by retention purge",
+    "retention": {
+      "title": "Data retention (GDPR)",
+      "enabled": "Enable automatic deletion of expired tickets",
+      "days": "Retention period (days)",
+      "purge": "Purge now",
+      "help": "Tickets past their retention date (or older than N days when no custom date is set) are deleted automatically every hour. Retention can also be set per ticket."
+    }
+  },
+  "myData": {
+    "title": "My data (GDPR)",
+    "exported": "Export downloaded.",
+    "export": {
+      "title": "Export my data",
+      "help": "Download all your personal data (profile, tickets, comments, notifications, attachments) as JSON — right of access (art. 15 GDPR).",
+      "button": "Download my export"
+    },
+    "erase": {
+      "title": "Erase my account",
+      "help": "Anonymizes your account: email and name replaced, Auth0 link and magic links revoked — right to erasure (art. 17 GDPR). Your tickets and comments remain visible as \"Deleted account\". You will be logged out.",
+      "button": "Erase my account",
+      "confirmTitle": "Confirm erasure",
+      "confirmBody": "Your account will be anonymized permanently. This action is irreversible."
+    }
   }
 }

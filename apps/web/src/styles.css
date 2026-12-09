@@ -59,6 +59,10 @@ a {
   color: var(--danger);
 }
 
+.success-text {
+  color: var(--success, #16a34a);
+}
+
 .navbar {
   display: flex;
   align-items: center;

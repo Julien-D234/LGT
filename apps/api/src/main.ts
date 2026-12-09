@@ -1,6 +1,7 @@
 import { createApp } from './app';
 import { config } from './config';
 import { pool } from './db';
+import { startRetentionJob } from './jobs/retention';
 
 const app = createApp();
 
@@ -16,6 +17,10 @@ async function start(): Promise<void> {
   app.listen(config.port, () => {
     console.log(`✓ API LGT démarrée sur le port ${config.port} (${config.nodeEnv})`);
   });
+
+  if (process.env.NODE_ENV !== 'test') {
+    startRetentionJob();
+  }
 }
 
 start();

@@ -10,6 +10,7 @@ export default function Layout(): JSX.Element {
   const { logout } = useAuth0();
   const { hasPermission } = useAuth();
   const isAdmin = hasPermission('user.manage', 'role.manage', 'group.manage', 'audit.view');
+  const canSettings = hasPermission('settings.manage');
 
   return (
     <div className="layout">
@@ -25,8 +26,10 @@ export default function Layout(): JSX.Element {
             + {t('nav.newTicket')}
           </NavLink>
           {isAdmin && <NavLink to="/admin/users">{t('nav.admin')}</NavLink>}
+          {canSettings && <NavLink to="/admin/settings">{t('nav.settings')}</NavLink>}
         </nav>
         <div className="nav-right">
+          <NavLink to="/me/data">{t('nav.myData')}</NavLink>
           <NotificationBell />
           <LanguageSwitcher />
           <button

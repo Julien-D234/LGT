@@ -16,6 +16,8 @@ import { auditRouter } from './modules/audit';
 import { notificationsRouter } from './modules/notifications';
 import { attachmentsRouter } from './modules/attachments';
 import { emailRouter } from './modules/email';
+import { settingsRouter } from './modules/settings';
+import { rgpdRouter } from './modules/rgpd';
 
 export function createApp(): express.Application {
   const app = express();
@@ -47,6 +49,8 @@ export function createApp(): express.Application {
   app.use('/api/notifications', notificationsRouter);
   app.use('/api/attachments', attachmentsRouter);
   app.use('/api/email', emailRouter);
+  app.use('/api/settings', settingsRouter);
+  app.use('/api/rgpd', rgpdRouter);
 
   app.use('/api', notFoundHandler);
   app.use(errorHandler);

@@ -8,6 +8,7 @@ import { query, queryOne } from '../db';
 import { authMiddleware } from '../middleware/auth';
 import { getUserPermissions } from '../middleware/rbac';
 import { ApiError } from '../middleware/errorHandler';
+import { encryptBuffer, decryptBuffer } from '../utils/crypto';
 
 export const attachmentsRouter = Router();
 
@@ -33,9 +34,8 @@ const ALLOWED_MIME = new Set([
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, UPLOAD_DIR),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname).slice(0, 10);
-    cb(null, `${crypto.randomUUID()}${ext}`);
+  filename: (_req, _file, cb) => {
+    cb(null, `${crypto.randomUUID()}.enc`);
   },
 });
 
@@ -77,6 +77,9 @@ attachmentsRouter.post('/tickets/:ticketId', (req, res, next) => {
 
     const created: Attachment[] = [];
     for (const file of files) {
+      const filePath = path.join(UPLOAD_DIR, file.filename);
+      const encrypted = encryptBuffer(await fs.promises.readFile(filePath));
+      await fs.promises.writeFile(filePath, encrypted);
       const att = await queryOne<Attachment>(
         `INSERT INTO attachments (ticket_id, nom, taille, chemin_chiffre, mime_type, uploaded_by)
          VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
@@ -116,9 +119,10 @@ attachmentsRouter.get('/:id', async (req, res, next) => {
     }
     const filePath = path.join(UPLOAD_DIR, att.chemin_chiffre);
     if (!fs.existsSync(filePath)) throw new ApiError(404, 'Fichier introuvable sur le disque', 'FILE_MISSING');
+    const decrypted = decryptBuffer(await fs.promises.readFile(filePath));
     res.setHeader('Content-Type', att.mime_type);
     res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(att.nom)}"`);
-    fs.createReadStream(filePath).pipe(res);
+    res.send(decrypted);
   } catch (err) {
     next(err);
   }
