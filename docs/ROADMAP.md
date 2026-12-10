@@ -8,6 +8,7 @@
 | 2025-01-XX | Vibe | Auth MVP : email + mdp Auth0 (SSO/OIDC reporté en V1.1+) |
 | 2025-01-XX | Vibe | 2FA TOTP retirée du MVP, reportée en V1.1 |
 | 2025-01-XX | Vibe | Auth0 remplacé par auth interne (bcrypt + JWT) — gratuit, zéro dépendance externe |
+| 2025-01-XX | Vibe | Email (envoi + inbound + magic link + reset mdp) reporté en V1.1 — MVP 100 % web + SSE |
 | 2025-01-XX | Vibe | Refonte en sprints (dev IA) : suppression des délais, découpage en 6 sprints MVP |
 | 2026-12-09 | Vibe | Sprint 1 livré (PR #3) : socle complet + fix CI (passWithNoTests) |
 | 2026-12-09 | Vibe | Sprint 2 : auth JWT Auth0, RBAC + seed rôles, magic link, guard routes front |

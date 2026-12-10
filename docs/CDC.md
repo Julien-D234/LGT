@@ -16,7 +16,7 @@ Plateforme de ticketing unique servant le **support externe** (clients) et le **
 - BDD partagée, chaque ticket porte un `group_id` → filtrage strict côté back
 - Un agent appartient à un ou plusieurs groupes, ne voit que leurs tickets
 - Un demandeur voit uniquement ses propres tickets (tous groupes confondus)
-- Chaque groupe a une **adresse email inbound** dédiée (ex: `support-it@`, `support-sav@`, `rh@`) qui route automatiquement les tickets entrants vers ce groupe
+- En V1.1 : chaque groupe aura une **adresse email inbound** dédiée (ex: `support-it@`, `support-sav@`, `rh@`) qui routera automatiquement les tickets entrants vers ce groupe
 
 ---
 
@@ -155,7 +155,7 @@ Catégories configurables par groupe (Admin). Exemples par défaut :
 ## 7. Fonctionnalités MVP
 
 ### 7.1 Tickets
-- Création via web (avec sélection du groupe) et email (routage auto par adresse)
+- Création via web uniquement (avec sélection du groupe). Création par email : V1.1
 - Assignation libre-service ("Prendre en charge")
 - Réassignation agent → agent
 - Statuts, priorités, catégories (cf. §4-6)
@@ -175,14 +175,16 @@ Catégories configurables par groupe (Admin). Exemples par défaut :
 
 | Événement | Destinataire | Canal |
 |---|---|---|
-| Ticket créé | Demandeur + agents du groupe | Email + SSE |
-| Ticket assigné | Agent assigné | Email + SSE |
-| Réponse agent (public) | Demandeur | Email + SSE |
-| Réponse demandeur | Agent assigné | Email + SSE |
+| Ticket créé | Demandeur + agents du groupe | SSE |
+| Ticket assigné | Agent assigné | SSE |
+| Réponse agent (public) | Demandeur | SSE |
+| Réponse demandeur | Agent assigné | SSE |
 | Changement statut/priorité | Demandeur + agent assigné | SSE |
-| Réassignation | Ancien + nouvel agent | Email + SSE |
-| SLA bientôt dépassé | Agent assigné + superviseur | Email + SSE |
-| Ticket résolu | Demandeur | Email + SSE |
+| Réassignation | Ancien + nouvel agent | SSE |
+| SLA bientôt dépassé | Agent assigné + superviseur | SSE |
+| Ticket résolu | Demandeur | SSE |
+
+> Notifications par email : V1.1. MVP = SSE (in-app) uniquement.
 
 ### 7.5 Recherche
 - Full-text PostgreSQL sur sujet, description, commentaires
@@ -194,10 +196,11 @@ Catégories configurables par groupe (Admin). Exemples par défaut :
 
 ### 7.7 Authentification
 - **Avec compte** : authentification interne (email + mot de passe, bcrypt + JWT). Aucune dépendance externe, gratuit. 2FA prévue en V1.1.
-- **Sans compte (externe)** : magic link (cf. §8)
+- **Sans compte (externe)** : non prévu en MVP (magic link dépend de l'email → V1.1, cf. §8)
 - SSO OIDC/SAML : V1.1
+- Mot de passe oublié : V1.1 (nécessite l'envoi d'email) ; en MVP, l'Admin réinitialise le mot de passe manuellement
 
-### 7.8 Portail externe (magic link)
+### 7.8 Portail externe (magic link) — V1.1
 - Chaque email envoyé crée un **nouveau ticket**
 - Le demandeur reçoit un magic link par email après chaque création
 - Le magic link ouvre une page listant **tous ses tickets ouverts** avec accès individuel
@@ -286,11 +289,13 @@ POST   /api/auth/register           → créer un compte (email + mdp)
 POST   /api/auth/login              → login → access JWT (15 min) + refresh token (7 j)
 POST   /api/auth/refresh            → renouveler l'access token
 POST   /api/auth/logout             → révoquer le refresh token
-POST   /api/auth/forgot-password    → envoie un lien de reset par email (Brevo)
-POST   /api/auth/reset-password     → reset avec token
 GET    /api/auth/me                 → profil + rôles + groupes
-POST   /api/auth/magic-link/verify  → vérifier token magic → accès externe
-POST   /api/auth/magic-link/request → "retrouver mes tickets" par email
+
+# V1.1 (dépendent de l'envoi d'email) :
+# POST /api/auth/forgot-password    → lien de reset par email
+# POST /api/auth/reset-password     → reset avec token
+# POST /api/auth/magic-link/verify  → vérifier token magic → accès externe
+# POST /api/auth/magic-link/request → "retrouver mes tickets" par email
 
 GET    /api/tickets                 → liste (filtres: statut, priorité, groupe, agent, recherche, tri)
 POST   /api/tickets                 → créer
@@ -309,7 +314,7 @@ POST   /api/tickets/:id/comments    → ajouter commentaire (public/interne)
 POST   /api/comments/:id/attachments → upload PJ
 GET    /api/attachments/:id         → télécharger PJ
 
-POST   /api/email/inbound           → webhook Brevo (création ticket par email)
+POST   /api/email/inbound           → webhook email (création ticket par email) — V1.1
 
 GET    /api/groups                  → liste groupes
 POST   /api/groups / PATCH / DELETE → CRUD groupes (Admin)
@@ -328,20 +333,21 @@ GET    /api/notifications/stream    → SSE (notifications temps réel)
 
 ## 12. Intégrations
 
-### 12.1 Email
+### 12.1 Email — V1.1 (reporté hors MVP)
 | Élément | Détail |
 |---|---|
 | Adresses inbound | Une par groupe, routage par en-tête `Delivered-To` |
-| Envoi | Brevo (hébergé UE) |
-| Réception | Webhook inbound → parse (sujet, corps, PJ, thread) → création ticket |
+| Envoi | SMTP hébergeur UE (OVH/Scaleway) via nodemailer — gratuit, conforme RGPD |
+| Réception | Cloudflare Email Routing (gratuit) + cron IMAP, ou webhook inbound |
 | Threading | `Message-ID` / `In-Reply-To` — réponse = commentaire, nouvel email = nouveau ticket |
 | Sécurité | SPF/DKIM/DMARC vérifiés, rate limiting par expéditeur |
 
+> MVP : aucun email. Notifications SSE uniquement, tickets créés via le web uniquement.
+
 ### 12.2 Authentification (interne, gratuite)
 - MVP : email + mot de passe stocké hashé (bcrypt, cost 12), JWT signé (HS256, secret en env) — access 15 min + refresh 7 j stocké hashé en BDD
-- Mot de passe oublié : token signé envoyé par email (Brevo), expire 1h
-- V1.1 : 2FA TOTP (Admin, Agent N2) + SSO OIDC/SAML entreprise (Keycloak ou équivalent) si besoin
-- Magic link géré côté app (séparé du login)
+- Mot de passe oublié : V1.1 (reset par email) ; en MVP, réinitialisation manuelle par l'Admin
+- V1.1 : 2FA TOTP (Admin, Agent N2) + SSO OIDC/SAML entreprise (Keycloak ou équivalent) + email (envoi/inbound) + magic link
 
 ### 12.3 Teams (V1.1)
 Bot/app : commande `/ticket` ou carte adaptative → crée un ticket ; notifications push dans un canal.
@@ -382,10 +388,10 @@ Bot/app : commande `/ticket` ou carte adaptative → crée un ticket ; notificat
 
 | Phase | Contenu |
 |---|---|---|
-| **MVP** | Tout le §7 + §8 + §13, FR/EN |
-| **V1.1** | SSO OIDC/SAML, intégration Teams, SLA avancés |
-| **V1.2** | Traduction automatique des tickets (DeepL) |
-| **V2** | Base de connaissances, rapports/statistiques avancés, API publique |
+| **MVP** | Tout le §7 (web + SSE uniquement, sans email), §13, FR/EN | 8–12 semaines |
+| **V1.1** | Email (envoi SMTP UE + inbound + magic link + reset mdp), SSO OIDC/SAML, 2FA TOTP, intégration Teams, SLA avancés | +4 semaines |
+| **V1.2** | Traduction automatique des tickets (DeepL) | +2 semaines |
+| **V2** | Base de connaissances, rapports/statistiques avancés, API publique | +6–8 semaines |
 
 ---
 
