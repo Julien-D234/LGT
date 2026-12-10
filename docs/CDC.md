@@ -380,12 +380,12 @@ Bot/app : commande `/ticket` ou carte adaptative → crée un ticket ; notificat
 
 ## 15. Phases de livraison
 
-| Phase | Contenu | Durée estimée |
+| Phase | Contenu |
 |---|---|---|
-| **MVP** | Tout le §7 + §8 + §13, FR/EN | 8–12 semaines |
-| **V1.1** | SSO OIDC/SAML, intégration Teams, SLA avancés | +4 semaines |
-| **V1.2** | Traduction automatique des tickets (DeepL) | +2 semaines |
-| **V2** | Base de connaissances, rapports/statistiques avancés, API publique | +6–8 semaines |
+| **MVP** | Tout le §7 + §8 + §13, FR/EN |
+| **V1.1** | SSO OIDC/SAML, intégration Teams, SLA avancés |
+| **V1.2** | Traduction automatique des tickets (DeepL) |
+| **V2** | Base de connaissances, rapports/statistiques avancés, API publique |
 
 ---
 
