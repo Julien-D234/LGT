@@ -91,6 +91,7 @@ export interface Ticket {
   category_id: string | null;
   sla_deadline: Date | null;
   retention_until: Date | null;
+  email_message_id: string | null;
   created_at: Date;
   updated_at: Date;
   resolved_at: Date | null;

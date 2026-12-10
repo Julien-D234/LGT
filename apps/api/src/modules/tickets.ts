@@ -5,6 +5,8 @@ import { query, queryOne } from '../db';
 import { authMiddleware } from '../middleware/auth';
 import { requirePermission, getUserPermissions } from '../middleware/rbac';
 import { ApiError } from '../middleware/errorHandler';
+import { notifyTicketCreated } from './notifications';
+import { sendTicketCreatedEmail } from './email';
 
 export const ticketsRouter = Router();
 
@@ -173,6 +175,15 @@ ticketsRouter.post('/', requirePermission('ticket.create'), async (req, res, nex
        VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
       [numero, sujet.trim(), description.trim(), priorite ?? 'normale', req.dbUser.id, groupId, categoryId ?? null],
     );
+
+    if (ticket) {
+      notifyTicketCreated(ticket).catch(() => undefined);
+      sendTicketCreatedEmail({
+        numero: ticket.numero,
+        sujet: ticket.sujet,
+        demandeurEmail: req.dbUser.email,
+      }).catch(() => undefined);
+    }
 
     res.status(201).json({ ticket });
   } catch (err) {

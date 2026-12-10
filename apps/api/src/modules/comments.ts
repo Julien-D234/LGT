@@ -4,6 +4,7 @@ import { query, queryOne } from '../db';
 import { authMiddleware } from '../middleware/auth';
 import { getUserPermissions } from '../middleware/rbac';
 import { ApiError } from '../middleware/errorHandler';
+import { notifyNewComment } from './notifications';
 
 export const commentsRouter = Router();
 
@@ -91,6 +92,8 @@ commentsRouter.post('/ticket/:ticketId', async (req, res, next) => {
        VALUES ($1, $2, $3, $4) RETURNING *`,
       [req.params.ticketId, req.dbUser.id, contenu.trim(), finalIsPublic],
     );
+
+    if (comment) notifyNewComment(comment).catch(() => undefined);
 
     res.status(201).json({ comment });
   } catch (err) {

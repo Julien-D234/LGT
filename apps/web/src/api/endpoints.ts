@@ -107,3 +107,64 @@ export const magicApi = {
   verify: (token: string) =>
     apiFetch<MagicVerify>(`/magic/verify?token=${encodeURIComponent(token)}`),
 };
+
+export interface NotificationItem {
+  id: string;
+  user_id: string;
+  ticket_id: string | null;
+  type: string;
+  message: string;
+  lu: boolean;
+  created_at: string;
+}
+
+export const notificationsApi = {
+  list: (api: Api, lu?: boolean) =>
+    api<{ notifications: NotificationItem[]; unread: number }>(
+      `/notifications${lu === undefined ? '' : `?lu=${lu}`}`,
+    ),
+  markRead: (api: Api, id: string) =>
+    api<{ ok: true }>(`/notifications/${id}/read`, { method: 'POST' }),
+  markAllRead: (api: Api) => api<{ ok: true }>('/notifications/read-all', { method: 'POST' }),
+};
+
+export interface AttachmentItem {
+  id: string;
+  ticket_id: string | null;
+  comment_id: string | null;
+  nom: string;
+  taille: number;
+  mime_type: string;
+  created_at: string;
+}
+
+export const attachmentsApi = {
+  list: (api: Api, ticketId: string) =>
+    api<{ attachments: AttachmentItem[] }>(`/attachments/tickets/${ticketId}`),
+  remove: (api: Api, id: string) => api<void>(`/attachments/${id}`, { method: 'DELETE' }),
+};
+
+const API_URL = (import.meta.env.VITE_API_URL as string) ?? '/api';
+
+export async function uploadAttachments(
+  token: string,
+  ticketId: string,
+  files: File[],
+): Promise<{ attachments: AttachmentItem[] }> {
+  const form = new FormData();
+  for (const f of files) form.append('files', f);
+  const res = await fetch(`${API_URL}/attachments/tickets/${ticketId}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: form,
+  });
+  if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+    throw new Error(body?.error?.message ?? `HTTP ${res.status}`);
+  }
+  return (await res.json()) as { attachments: AttachmentItem[] };
+}
+
+export function attachmentDownloadUrl(id: string): string {
+  return `${API_URL}/attachments/${id}`;
+}

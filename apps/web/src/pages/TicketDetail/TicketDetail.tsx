@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { TICKET_PRIORITIES, TICKET_STATUSES, type Permission, type TicketPriority, type TicketStatus, type User } from '@ticketing/shared';
 import { useApi } from '../../api/client';
-import { ticketsApi, usersApi } from '../../api/endpoints';
+import { attachmentsApi, ticketsApi, uploadAttachments, usersApi, type AttachmentItem } from '../../api/endpoints';
+import { useAuth0 } from '@auth0/auth0-react';
 import { useAuth } from '../../auth/AuthContext';
 import { useI18n } from '../../i18n/I18nContext';
 import { useComments } from '../../hooks/useComments';
@@ -17,13 +18,41 @@ export default function TicketDetail(): JSX.Element {
   const api = useApi();
   const navigate = useNavigate();
   const { hasPermission } = useAuth();
+  const { getAccessTokenSilently } = useAuth0();
   const { comments, refresh: refreshComments } = useComments(id, true);
 
   const [ticket, setTicket] = useState<TicketRow | null>(null);
   const [agents, setAgents] = useState<User[]>([]);
+  const [attachments, setAttachments] = useState<AttachmentItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const loadAttachments = useCallback(async (): Promise<void> => {
+    try {
+      const data = await attachmentsApi.list(api, id);
+      setAttachments(data.attachments);
+    } catch {
+      setAttachments([]);
+    }
+  }, [api, id]);
+
+  useEffect(() => {
+    void loadAttachments();
+  }, [loadAttachments]);
+
+  async function onUploadFiles(files: FileList | null): Promise<void> {
+    if (!files || files.length === 0) return;
+    setBusy(true);
+    try {
+      const token = await getAccessTokenSilently();
+      if (!token) return;
+      await uploadAttachments(token, id, Array.from(files));
+      await loadAttachments();
+    } finally {
+      setBusy(false);
+    }
+  }
 
   const load = useCallback(async (): Promise<void> => {
     setLoading(true);
@@ -160,6 +189,58 @@ export default function TicketDetail(): JSX.Element {
           </button>
         )}
       </div>
+
+      <section className="attachments-block">
+        <h3>{t('ticketDetail.attachments')}</h3>
+        {attachments.length > 0 && (
+          <ul className="attachments-list">
+            {attachments.map((a) => (
+              <li key={a.id}>
+                <a
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    void getAccessTokenSilently().then(async (token) => {
+                      const res = await fetch(`/api/attachments/${a.id}`, {
+                        headers: { Authorization: `Bearer ${token}` },
+                      });
+                      if (!res.ok) return;
+                      const blob = await res.blob();
+                      const url = URL.createObjectURL(blob);
+                      window.open(url, '_blank', 'noreferrer');
+                      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+                    });
+                  }}
+                >
+                  {a.nom}
+                </a>{' '}
+                <span className="muted">({Math.ceil(a.taille / 1024)} Ko)</span>
+                <button
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => {
+                    void attachmentsApi.remove(api, a.id).then(() => void loadAttachments());
+                  }}
+                >
+                  ✕
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <label className="btn btn-sm">
+          {t('ticketDetail.addAttachment')}
+          <input
+            type="file"
+            multiple
+            hidden
+            disabled={busy}
+            onChange={(e) => {
+              void onUploadFiles(e.target.files);
+              e.target.value = '';
+            }}
+          />
+        </label>
+      </section>
 
       <CommentThread comments={comments} ticketId={ticket.id} onChanged={() => void refreshComments()} />
     </div>
