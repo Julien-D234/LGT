@@ -19,7 +19,8 @@
     "results": "results",
     "noResults": "No results",
     "required": "Required field",
-    "createdAt": "Created on"
+    "createdAt": "Created on",
+    "add": "Add"
   },
   "nav": {
     "appName": "LGT — Ticketing",
@@ -34,7 +35,8 @@
     "login": "Login",
     "logout": "Log out",
     "settings": "Settings",
-    "myData": "My data"
+    "myData": "My data",
+    "sla": "SLA"
   },
   "login": {
     "title": "LGT — Ticketing",
@@ -199,5 +201,32 @@
       "confirmTitle": "Confirm erasure",
       "confirmBody": "Your account will be anonymized permanently. This action is irreversible."
     }
+  },
+  "sla": {
+    "deadline": "SLA deadline",
+    "ok": "on time",
+    "soon": "due soon",
+    "overdue": "overdue"
+  },
+  "adminSla": {
+    "title": "SLA & integrations",
+    "list": "SLA policies",
+    "add": "New policy",
+    "group": "Group",
+    "global": "Global (default)",
+    "priority": "Priority",
+    "delayHours": "Resolution delay (h)",
+    "alertBeforeHours": "Alert before (h)",
+    "active": "Active",
+    "enable": "Enable",
+    "disable": "Disable",
+    "created": "Policy created",
+    "deleted": "Policy deleted",
+    "help": "A ticket’s SLA deadline is computed at creation (created_at + delay). The job runs every 15 min: warning before the deadline, then priority escalation and notification on breach.",
+    "teams": "Microsoft Teams",
+    "teamsTest": "Test Teams webhook",
+    "teamsOk": "Teams webhook OK — message sent",
+    "teamsNotConfigured": "TEAMS_WEBHOOK_URL not set (log mode)",
+    "teamsHelp": "Set TEAMS_WEBHOOK_URL (channel Incoming Webhook) to receive new tickets and SLA alerts in Teams."
   }
 }

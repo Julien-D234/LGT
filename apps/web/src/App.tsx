@@ -14,6 +14,7 @@ import AdminUsers from './pages/Admin/AdminUsers';
 import AdminRoles from './pages/Admin/AdminRoles';
 import AdminGroups from './pages/Admin/AdminGroups';
 import AdminSettings from './pages/Admin/AdminSettings';
+import AdminSla from './pages/Admin/AdminSla';
 import MyData from './pages/MyData/MyData';
 
 export default function App(): JSX.Element {
@@ -64,6 +65,14 @@ export default function App(): JSX.Element {
           element={
             <RequirePermission permissions={['settings.manage' as Permission]}>
               <AdminSettings />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="/admin/sla"
+          element={
+            <RequirePermission permissions={['settings.manage' as Permission]}>
+              <AdminSla />
             </RequirePermission>
           }
         />

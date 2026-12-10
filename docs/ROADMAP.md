@@ -82,9 +82,11 @@
 
 ## V1.1 — Sprint 7
 
-- [ ] SSO entreprise Auth0 (OIDC/SAML) ⚠️ config Auth0 requise (action humaine)
-- [ ] Intégration Microsoft Teams (bot `/ticket`, notifications canal)
-- [ ] SLA avancés (alertes deadline, escalade SLA)
+- [ ] SSO entreprise Auth0 (OIDC/SAML) ⚠️ config Auth0 requise (action humaine, voir RUNBOOK)
+- [x] Intégration Microsoft Teams (webhook sortant : nouveaux tickets + alertes SLA, test admin)
+- [x] SLA avancés : policies par groupe/priorité (migration 006), deadline calculée à la création,
+      job 15 min (alerte avant deadline + escalade de priorité et notification au dépassement),
+      badge SLA front, page admin `/admin/sla`, 7 tests unitaires
 
 ## V1.2
 

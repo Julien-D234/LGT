@@ -27,6 +27,7 @@ export default function Layout(): JSX.Element {
           </NavLink>
           {isAdmin && <NavLink to="/admin/users">{t('nav.admin')}</NavLink>}
           {canSettings && <NavLink to="/admin/settings">{t('nav.settings')}</NavLink>}
+          {canSettings && <NavLink to="/admin/sla">{t('nav.sla')}</NavLink>}
         </nav>
         <div className="nav-right">
           <NavLink to="/me/data">{t('nav.myData')}</NavLink>

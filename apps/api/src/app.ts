@@ -18,6 +18,8 @@ import { attachmentsRouter } from './modules/attachments';
 import { emailRouter } from './modules/email';
 import { settingsRouter } from './modules/settings';
 import { rgpdRouter } from './modules/rgpd';
+import { slaRouter } from './modules/sla';
+import { teamsRouter } from './modules/teams';
 
 export function createApp(): express.Application {
   const app = express();
@@ -51,6 +53,8 @@ export function createApp(): express.Application {
   app.use('/api/email', emailRouter);
   app.use('/api/settings', settingsRouter);
   app.use('/api/rgpd', rgpdRouter);
+  app.use('/api/sla', slaRouter);
+  app.use('/api/teams', teamsRouter);
 
   app.use('/api', notFoundHandler);
   app.use(errorHandler);

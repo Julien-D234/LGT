@@ -1,4 +1,4 @@
-import type { Permission, TicketPriority, TicketStatus } from '@ticketing/shared';
+import type { Permission, SlaPolicy, TicketPriority, TicketStatus } from '@ticketing/shared';
 import type { AuditRow, CommentRow, MagicVerify, RolesList, TicketRow, UserWithRoles } from '../types';
 import type { Group, Role, User } from '@ticketing/shared';
 import { apiFetch } from './client';
@@ -73,6 +73,28 @@ export const settingsApi = {
 export const rgpdApi = {
   export: (api: Api) => api<Record<string, unknown>>('/rgpd/export'),
   erase: (api: Api) => api<{ user: User }>('/rgpd/erase', { method: 'POST' }),
+};
+
+export interface SlaPolicyRow extends SlaPolicy {
+  group_nom: string | null;
+}
+
+export const slaApi = {
+  list: (api: Api) => api<{ policies: SlaPolicyRow[] }>('/sla'),
+  create: (
+    api: Api,
+    body: { groupId: string | null; priorite: TicketPriority; delaiResolutionHeures: number; alerteAvantHeures: number },
+  ) => api<{ policy: SlaPolicy }>('/sla', json({ method: 'POST' }, body)),
+  update: (
+    api: Api,
+    id: string,
+    body: { delaiResolutionHeures?: number; alerteAvantHeures?: number; active?: boolean },
+  ) => api<{ policy: SlaPolicy }>(`/sla/${id}`, json({ method: 'PUT' }, body)),
+  remove: (api: Api, id: string) => api<void>(`/sla/${id}`, { method: 'DELETE' }),
+};
+
+export const teamsApi = {
+  test: (api: Api) => api<{ configured: boolean; sent: boolean }>('/teams/test', { method: 'POST' }),
 };
 
 export const commentsApi = {

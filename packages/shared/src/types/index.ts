@@ -163,6 +163,17 @@ export interface AppSettings {
   retention_days: number;
 }
 
+export interface SlaPolicy {
+  id: string;
+  group_id: string | null;
+  priorite: TicketPriority;
+  delai_resolution_heures: number;
+  alerte_avant_heures: number;
+  active: boolean;
+  created_at: Date;
+  updated_at: Date;
+}
+
 export interface Notification {
   id: string;
   user_id: string;
