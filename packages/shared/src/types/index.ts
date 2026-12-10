@@ -158,6 +158,11 @@ export interface KBArticle {
   updated_at: Date;
 }
 
+export interface AppSettings {
+  retention_enabled: boolean;
+  retention_days: number;
+}
+
 export interface Notification {
   id: string;
   user_id: string;

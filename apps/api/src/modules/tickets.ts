@@ -304,6 +304,28 @@ ticketsRouter.post('/:id/assign/:agentId', async (req, res, next) => {
   }
 });
 
+ticketsRouter.patch('/:id/retention', requirePermission('settings.manage'), async (req, res, next) => {
+  try {
+    const { retention_until } = req.body as { retention_until?: string | null };
+    let value: string | null = null;
+    if (retention_until !== null && retention_until !== undefined) {
+      const date = new Date(retention_until);
+      if (Number.isNaN(date.getTime())) {
+        throw new ApiError(400, 'Date de rétention invalide', 'VALIDATION_ERROR');
+      }
+      value = date.toISOString();
+    }
+    const ticket = await queryOne<Ticket>(
+      'UPDATE tickets SET retention_until = $1 WHERE id = $2 RETURNING *',
+      [value, req.params.id],
+    );
+    if (!ticket) throw new ApiError(404, 'Ticket non trouvé', 'TICKET_NOT_FOUND');
+    res.json({ ticket });
+  } catch (err) {
+    next(err);
+  }
+});
+
 ticketsRouter.post('/:id/close', requirePermission('ticket.close'), async (req, res, next) => {
   try {
     const ticket = await queryOne<Ticket>('SELECT * FROM tickets WHERE id = $1', [req.params.id]);

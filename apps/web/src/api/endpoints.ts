@@ -53,7 +53,26 @@ export const ticketsApi = {
   assignOther: (api: Api, id: string, agentId: string) =>
     api<{ ticket: TicketRow }>(`/tickets/${id}/assign/${agentId}`, { method: 'POST' }),
   close: (api: Api, id: string) => api<{ ticket: TicketRow }>(`/tickets/${id}/close`, { method: 'POST' }),
+  setRetention: (api: Api, id: string, retentionUntil: string | null) =>
+    api<{ ticket: TicketRow }>(`/tickets/${id}/retention`, json({ method: 'PATCH' }, { retention_until: retentionUntil })),
   remove: (api: Api, id: string) => api<void>(`/tickets/${id}`, { method: 'DELETE' }),
+};
+
+export interface AppSettings {
+  retention_enabled: boolean;
+  retention_days: number;
+}
+
+export const settingsApi = {
+  get: (api: Api) => api<{ settings: AppSettings }>('/settings'),
+  update: (api: Api, body: Partial<AppSettings>) =>
+    api<{ settings: AppSettings }>('/settings', json({ method: 'PUT' }, body)),
+  purgeRetention: (api: Api) => api<{ deleted: number }>('/settings/retention/purge', { method: 'POST' }),
+};
+
+export const rgpdApi = {
+  export: (api: Api) => api<Record<string, unknown>>('/rgpd/export'),
+  erase: (api: Api) => api<{ user: User }>('/rgpd/erase', { method: 'POST' }),
 };
 
 export const commentsApi = {

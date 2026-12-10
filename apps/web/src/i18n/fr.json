@@ -32,7 +32,9 @@
     "roles": "Rôles",
     "groups": "Groupes",
     "login": "Connexion",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "settings": "Réglages",
+    "myData": "Mes données"
   },
   "login": {
     "title": "LGT — Ticketing",
@@ -169,5 +171,33 @@
     "forbidden": "Accès refusé",
     "notFound": "Ressource non trouvée",
     "generic": "Une erreur est survenue, veuillez réessayer."
+  },
+  "adminSettings": {
+    "title": "Réglages d'administration",
+    "saved": "Réglages enregistrés.",
+    "purged": "Tickets supprimés par la purge de rétention",
+    "retention": {
+      "title": "Conservation des données (RGPD)",
+      "enabled": "Activer la suppression automatique des tickets expirés",
+      "days": "Durée de conservation (jours)",
+      "purge": "Purger maintenant",
+      "help": "Les tickets dont la date de rétention est dépassée (ou créés depuis plus de N jours si aucune date personnalisée) sont supprimés automatiquement chaque heure. La date de rétention peut aussi être fixée ticket par ticket."
+    }
+  },
+  "myData": {
+    "title": "Mes données (RGPD)",
+    "exported": "Export téléchargé.",
+    "export": {
+      "title": "Exporter mes données",
+      "help": "Télécharge l'ensemble de vos données personnelles (profil, tickets, commentaires, notifications, pièces jointes) au format JSON — droit d'accès (art. 15 RGPD).",
+      "button": "Télécharger mon export"
+    },
+    "erase": {
+      "title": "Effacer mon compte",
+      "help": "Anonymise votre compte : email et nom remplacés, liens Auth0 et magic links révoqués — droit à l'effacement (art. 17 RGPD). Vos tickets et commentaires restent visibles sous « Compte supprimé ». Vous serez déconnecté.",
+      "button": "Effacer mon compte",
+      "confirmTitle": "Confirmer l'effacement",
+      "confirmBody": "Votre compte sera anonymisé définitivement. Cette action est irréversible."
+    }
   }
 }

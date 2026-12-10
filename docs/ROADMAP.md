@@ -13,6 +13,8 @@
 | 2026-12-09 | Vibe | Sprint 4 livré (PR #6) : front complet — pages, composants, hooks, i18n FR/EN, 30 tests |
 | 2026-12-09 | Vibe | Sprint 5 : Brevo (envoi + webhook inbound + threading), notifications SSE, attachments upload, 38 tests |
 | 2026-12-09 | Vibe | Sprint 4 livré : front complet (pages, composants, hooks, i18n FR/EN) — PR en revue |
+| 2026-12-09 | Vibe | Sprint 5 livré (PR #7) : Brevo (envoi + webhook inbound + threading), notifications SSE, attachments upload |
+| 2026-12-09 | Vibe | Sprint 6 livré : settings rétention RGPD + purge auto, export/effacement RGPD, chiffrement AES-256-GCM des pièces jointes, E2E, runbook |
 
 ---
 
@@ -66,13 +68,13 @@
 - [x] Module attachments (upload multer + stockage local `uploads/`, liste/download/delete)
 
 ### Sprint 6 — RGPD, polish & recette
-- [ ] AuditLog immutable (trigger DB PostgreSQL)
-- [ ] Conservation auto désactivable + date personnalisable par ticket
-- [ ] Droit d'export / effacement manuel (RGPD)
-- [ ] Chiffrement au repos + TLS
-- [ ] Tests d'intégration E2E (scénario complet)
-- [ ] Documentation finale (README, déploiement, runbook)
-- [ ] Review sécurité humaine (vérification `docs/SECURITE.md`)
+- [x] AuditLog immutable (trigger DB PostgreSQL, migration 001)
+- [x] Conservation auto désactivable (`settings.retention_enabled`/`retention_days`) + date personnalisable par ticket (`PATCH /api/tickets/:id/retention`) + purge auto horaire
+- [x] Droit d'export / effacement manuel (RGPD) : `GET /api/rgpd/export`, `POST /api/rgpd/erase[/:userId]`
+- [x] Chiffrement au repos (pièces jointes AES-256-GCM, `ATTACHMENT_ENCRYPTION_KEY`) + TLS (terminaison Nginx 443, voir `deploy/nginx/lgt.conf`)
+- [x] Tests d'intégration E2E (scénario complet, `tests/e2e.test.ts` — exécuté en CI avec PostgreSQL)
+- [x] Documentation finale (README, déploiement, `docs/RUNBOOK.md`)
+- [ ] Review sécurité humaine (vérification `docs/SECURITE.md`) ⚠️ action humaine
 
 ---
 

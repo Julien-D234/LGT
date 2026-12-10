@@ -117,3 +117,9 @@ sudo systemctl status nginx
 | `deploy/ecosystem.config.js` | Config PM2 pour l'API |
 | `deploy/scripts/deploy-local.sh` | Script de déploiement automatisé |
 | `deploy/README.md` | Guide détaillé étape par étape |
+
+## Exploitation & conformité
+
+- **Runbook** (déploiement, TLS, rétention RGPD, purge, export/effacement, sauvegardes, supervision) : [docs/RUNBOOK.md](docs/RUNBOOK.md)
+- **Règles de sécurité** : [docs/SECURITE.md](docs/SECURITE.md)
+- **Roadmap & sprints** : [docs/ROADMAP.md](docs/ROADMAP.md)

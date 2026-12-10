@@ -13,6 +13,8 @@ import MagicLink from './pages/MagicLink/MagicLink';
 import AdminUsers from './pages/Admin/AdminUsers';
 import AdminRoles from './pages/Admin/AdminRoles';
 import AdminGroups from './pages/Admin/AdminGroups';
+import AdminSettings from './pages/Admin/AdminSettings';
+import MyData from './pages/MyData/MyData';
 
 export default function App(): JSX.Element {
   return (
@@ -32,6 +34,7 @@ export default function App(): JSX.Element {
         <Route path="/new" element={<NewTicket />} />
         <Route path="/new/:groupSlug" element={<NewTicket />} />
         <Route path="/my-tickets" element={<MyTickets />} />
+        <Route path="/me/data" element={<MyData />} />
         <Route
           path="/admin/users"
           element={
@@ -53,6 +56,14 @@ export default function App(): JSX.Element {
           element={
             <RequirePermission permissions={['group.manage' as Permission]}>
               <AdminGroups />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="/admin/settings"
+          element={
+            <RequirePermission permissions={['settings.manage' as Permission]}>
+              <AdminSettings />
             </RequirePermission>
           }
         />
