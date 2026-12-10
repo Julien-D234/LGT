@@ -148,7 +148,6 @@ Catégories configurables par groupe (Admin). Exemples par défaut :
 
 - IT : `Incident`, `Demande d'accès`, `Bug`, `Question`
 - SAV : `Réclamation`, `Question produit`, `Retour`, `Facturation`
-- RH : `Demande de congés`, `Question paie`, `Autre`
 
 ---
 
