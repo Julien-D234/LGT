@@ -13,6 +13,8 @@
 | 2026-12-09 | Vibe | Sprint 4 livré (PR #6) : front complet — pages, composants, hooks, i18n FR/EN, 30 tests |
 | 2026-12-09 | Vibe | Sprint 5 : Brevo (envoi + webhook inbound + threading), notifications SSE, attachments upload, 38 tests |
 | 2026-12-09 | Vibe | Sprint 4 livré : front complet (pages, composants, hooks, i18n FR/EN) — PR en revue |
+| 2026-12-10 | Vibe | Sprint 6 livré (PR #8) : RGPD, chiffrement au repos, E2E & runbook + fix FK audit_log (migration 005) |
+| 2026-12-10 | Vibe | Sprint 7 démarré : V1.1 — SLA avancés, SSO entreprise, intégration Microsoft Teams |
 | 2026-12-09 | Vibe | Sprint 5 livré (PR #7) : Brevo (envoi + webhook inbound + threading), notifications SSE, attachments upload |
 | 2026-12-09 | Vibe | Sprint 6 livré : settings rétention RGPD + purge auto, export/effacement RGPD, chiffrement AES-256-GCM des pièces jointes, E2E, runbook |
 
@@ -78,9 +80,9 @@
 
 ---
 
-## V1.1
+## V1.1 — Sprint 7
 
-- [ ] SSO entreprise Auth0 (OIDC/SAML)
+- [ ] SSO entreprise Auth0 (OIDC/SAML) ⚠️ config Auth0 requise (action humaine)
 - [ ] Intégration Microsoft Teams (bot `/ticket`, notifications canal)
 - [ ] SLA avancés (alertes deadline, escalade SLA)
 
