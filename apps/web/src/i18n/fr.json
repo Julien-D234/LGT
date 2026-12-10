@@ -19,7 +19,8 @@
     "results": "résultats",
     "noResults": "Aucun résultat",
     "required": "Champ requis",
-    "createdAt": "Créé le"
+    "createdAt": "Créé le",
+    "add": "Ajouter"
   },
   "nav": {
     "appName": "LGT — Ticketing",
@@ -34,7 +35,8 @@
     "login": "Connexion",
     "logout": "Se déconnecter",
     "settings": "Réglages",
-    "myData": "Mes données"
+    "myData": "Mes données",
+    "sla": "SLA"
   },
   "login": {
     "title": "LGT — Ticketing",
@@ -199,5 +201,32 @@
       "confirmTitle": "Confirmer l'effacement",
       "confirmBody": "Votre compte sera anonymisé définitivement. Cette action est irréversible."
     }
+  },
+  "sla": {
+    "deadline": "Deadline SLA",
+    "ok": "dans les délais",
+    "soon": "bientôt atteinte",
+    "overdue": "dépassée"
+  },
+  "adminSla": {
+    "title": "SLA & intégrations",
+    "list": "Policies SLA",
+    "add": "Nouvelle policy",
+    "group": "Groupe",
+    "global": "Global (défaut)",
+    "priority": "Priorité",
+    "delayHours": "Délai de résolution (h)",
+    "alertBeforeHours": "Alerte avant (h)",
+    "active": "Active",
+    "enable": "Activer",
+    "disable": "Désactiver",
+    "created": "Policy créée",
+    "deleted": "Policy supprimée",
+    "help": "La deadline SLA d’un ticket est calculée à sa création (créated_at + délai). Le job vérifie toutes les 15 min : alerte avant la deadline, puis escalade de priorité et notification si la deadline est dépassée.",
+    "teams": "Microsoft Teams",
+    "teamsTest": "Tester le webhook Teams",
+    "teamsOk": "Webhook Teams OK — message envoyé",
+    "teamsNotConfigured": "TEAMS_WEBHOOK_URL non configuré (mode log)",
+    "teamsHelp": "Renseignez TEAMS_WEBHOOK_URL (Incoming Webhook du canal) pour recevoir les nouveaux tickets et alertes SLA dans Teams."
   }
 }

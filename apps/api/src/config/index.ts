@@ -36,6 +36,10 @@ export const config = {
     inboundWebhookSecret: process.env.BREVO_INBOUND_WEBHOOK_SECRET ?? '',
   },
 
+  teams: {
+    webhookUrl: process.env.TEAMS_WEBHOOK_URL ?? '',
+  },
+
   corsOrigin: optional('CORS_ORIGIN', 'http://localhost:5173'),
 
   rateLimit: {

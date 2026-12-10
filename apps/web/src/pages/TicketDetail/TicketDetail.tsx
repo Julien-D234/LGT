@@ -10,6 +10,7 @@ import { useComments } from '../../hooks/useComments';
 import type { TicketRow } from '../../types';
 import StatusBadge from '../../components/StatusBadge';
 import PriorityBadge from '../../components/PriorityBadge';
+import SlaBadge from '../../components/SlaBadge';
 import CommentThread from '../../components/CommentThread';
 
 export default function TicketDetail(): JSX.Element {
@@ -115,7 +116,10 @@ export default function TicketDetail(): JSX.Element {
         </p>
         <p><strong>{t('common.createdAt')} :</strong> {new Date(ticket.created_at).toLocaleString()}</p>
         {ticket.sla_deadline && (
-          <p><strong>{t('ticketDetail.sla')} :</strong> {new Date(ticket.sla_deadline).toLocaleString()}</p>
+          <p>
+            <strong>{t('ticketDetail.sla')} :</strong>{' '}
+            <SlaBadge deadline={ticket.sla_deadline} statut={ticket.statut} />
+          </p>
         )}
         {ticket.retention_until && (
           <p><strong>{t('ticketDetail.retention')} :</strong> {new Date(ticket.retention_until).toLocaleDateString()}</p>

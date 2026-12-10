@@ -2,6 +2,7 @@ import { createApp } from './app';
 import { config } from './config';
 import { pool } from './db';
 import { startRetentionJob } from './jobs/retention';
+import { startSlaJob } from './jobs/sla';
 
 const app = createApp();
 
@@ -20,6 +21,7 @@ async function start(): Promise<void> {
 
   if (process.env.NODE_ENV !== 'test') {
     startRetentionJob();
+    startSlaJob();
   }
 }
 

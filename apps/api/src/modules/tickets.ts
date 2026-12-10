@@ -7,6 +7,8 @@ import { requirePermission, getUserPermissions } from '../middleware/rbac';
 import { ApiError } from '../middleware/errorHandler';
 import { notifyTicketCreated } from './notifications';
 import { sendTicketCreatedEmail } from './email';
+import { computeSlaDeadline, recomputeTicketDeadline } from './sla';
+import { sendTeamsMessage } from './teams';
 
 export const ticketsRouter = Router();
 
@@ -170,10 +172,13 @@ ticketsRouter.post('/', requirePermission('ticket.create'), async (req, res, nex
       exists = await queryOne('SELECT id FROM tickets WHERE numero = $1', [numero]);
     }
 
+    const effectivePriorite = priorite ?? 'normale';
+    const { deadline } = await computeSlaDeadline(groupId, effectivePriorite);
+
     const ticket = await queryOne<Ticket>(
-      `INSERT INTO tickets (numero, sujet, description, priorite, demandeur_id, group_id, category_id)
-       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
-      [numero, sujet.trim(), description.trim(), priorite ?? 'normale', req.dbUser.id, groupId, categoryId ?? null],
+      `INSERT INTO tickets (numero, sujet, description, priorite, demandeur_id, group_id, category_id, sla_deadline)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *`,
+      [numero, sujet.trim(), description.trim(), effectivePriorite, req.dbUser.id, groupId, categoryId ?? null, deadline],
     );
 
     if (ticket) {
@@ -183,6 +188,10 @@ ticketsRouter.post('/', requirePermission('ticket.create'), async (req, res, nex
         sujet: ticket.sujet,
         demandeurEmail: req.dbUser.email,
       }).catch(() => undefined);
+      sendTeamsMessage(
+        `Nouveau ticket — ${ticket.numero}`,
+        `« ${ticket.sujet} » (priorité ${effectivePriorite}, deadline SLA ${deadline.toISOString()})`,
+      ).catch(() => undefined);
     }
 
     res.status(201).json({ ticket });
@@ -254,6 +263,13 @@ ticketsRouter.patch('/:id', async (req, res, next) => {
       `UPDATE tickets SET ${updates.join(', ')} WHERE id = $${idx} RETURNING *`,
       params,
     );
+
+    if (priorite !== undefined && updated) {
+      await recomputeTicketDeadline(updated.id);
+      const refreshed = await queryOne<Ticket>('SELECT * FROM tickets WHERE id = $1', [updated.id]);
+      res.json({ ticket: refreshed ?? updated });
+      return;
+    }
 
     res.json({ ticket: updated });
   } catch (err) {
