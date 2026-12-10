@@ -83,4 +83,4 @@ pg_restore -d lgt_restore /backups/lgt-YYYY-MM-DD.dump
 - [ ] Vérifier `docs/SECURITE.md` point par point (TLS, RBAC, audit, secrets en env uniquement)
 - [ ] `npm audit` sans vulnérabilité critique
 - [ ] Aucun secret commité (`git log -p | grep -i` sur les patterns de clés)
-- [ ] 2FA Auth0 actif pour Admin / Agent N2
+- [ ] 2FA Auth0 à activer en V1.1 (Admin / Agent N2) — non requis en MVP

@@ -6,6 +6,7 @@
 |---|---|---|
 | 2025-01-XX | Vibe | Création initiale de la roadmap (MVP + V1.1 + V1.2 + V2) |
 | 2025-01-XX | Vibe | Auth MVP : email + mdp Auth0 (SSO/OIDC reporté en V1.1+) |
+| 2025-01-XX | Vibe | 2FA TOTP retirée du MVP, reportée en V1.1 |
 | 2025-01-XX | Vibe | Refonte en sprints (dev IA) : suppression des délais, découpage en 6 sprints MVP |
 | 2026-12-09 | Vibe | Sprint 1 livré (PR #3) : socle complet + fix CI (passWithNoTests) |
 | 2026-12-09 | Vibe | Sprint 2 : auth JWT Auth0, RBAC + seed rôles, magic link, guard routes front |
@@ -37,7 +38,7 @@
 - [x] Sécurité : helmet, rate limiting, security headers
 - [x] Page Login front + guard routes
 - [x] Magic link (génération JWT signé + vérification)
-- [ ] Config Auth0 (realm UE, Database Connection email+mdp, 2FA Admin/N2) ⚠️ action humaine
+- [ ] Config Auth0 (realm UE, Database Connection email+mdp) ⚠️ action humaine
 
 ### Sprint 3 — Back métier complet
 - [x] Module tickets (CRUD, statuts, priorités, assign-self, assign-other)

@@ -193,7 +193,7 @@ Catégories configurables par groupe (Admin). Exemples par défaut :
 - À la fermeture, le demandeur peut noter la résolution : **1 à 5 étoiles** + commentaire optionnel
 
 ### 7.7 Authentification
-- **Avec compte** : Auth0 Database Connection (email + mot de passe), 2FA TOTP pour Admin et Agent N2
+- **Avec compte** : Auth0 Database Connection (email + mot de passe). 2FA prévue en V1.1.
 - **Sans compte (externe)** : magic link (cf. §8)
 - SSO OIDC/SAML : V1.1
 
@@ -332,8 +332,8 @@ GET    /api/notifications/stream    → SSE (notifications temps réel)
 | Sécurité | SPF/DKIM/DMARC vérifiés, rate limiting par expéditeur |
 
 ### 12.2 Auth0
-- MVP : Database Connection (email + mdp), 2FA TOTP Admin/N2
-- V1.1 : SSO OIDC/SAML entreprise
+- MVP : Database Connection (email + mdp)
+- V1.1 : SSO OIDC/SAML entreprise + 2FA TOTP (Admin, Agent N2)
 - Magic link géré côté app (hors Auth0)
 
 ### 12.3 Teams (V1.1)
