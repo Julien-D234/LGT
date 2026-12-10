@@ -2,7 +2,7 @@
 
 ## Authentification
 
-- Auth0 obligatoire pour tous les accès avec compte. MVP : email + mot de passe (Database Connection Auth0). SSO OIDC/SAML prévu plus tard. Aucun mot de passe stocké localement.
+- Auth interne obligatoire pour tous les accès avec compte. Mots de passe hashés (bcrypt cost 12), jamais stockés en clair. JWT signés HS256 (secret en env, rotation manuelle). SSO OIDC/SAML prévu en V1.1 si besoin.
 - 2FA (TOTP) prévue en V1.1 pour les rôles Admin et Agent N2 — non actif en MVP.
 - Magic links externes : token signé (JWT) à portée limitée (ses tickets uniquement), expiration 30 jours, révocable.
 

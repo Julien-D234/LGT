@@ -193,7 +193,7 @@ Catégories configurables par groupe (Admin). Exemples par défaut :
 - À la fermeture, le demandeur peut noter la résolution : **1 à 5 étoiles** + commentaire optionnel
 
 ### 7.7 Authentification
-- **Avec compte** : Auth0 Database Connection (email + mot de passe). 2FA prévue en V1.1.
+- **Avec compte** : authentification interne (email + mot de passe, bcrypt + JWT). Aucune dépendance externe, gratuit. 2FA prévue en V1.1.
 - **Sans compte (externe)** : magic link (cf. §8)
 - SSO OIDC/SAML : V1.1
 
@@ -251,7 +251,8 @@ Catégories configurables par groupe (Admin). Exemples par défaut :
 
 ```sql
 users        (id UUID PK, email TEXT UNIQUE, nom TEXT, langue TEXT DEFAULT 'fr',
-              auth0_id TEXT UNIQUE NULL, actif BOOLEAN, créé_le, maj_le)
+              password_hash TEXT NULL, actif BOOLEAN, créé_le, maj_le)
+refresh_tokens (id UUID PK, user_id FK, token_hash TEXT, expire_le, révoqué BOOLEAN)
 groups       (id UUID PK, nom TEXT, slug TEXT UNIQUE, email_inbound TEXT UNIQUE,
               sla_config JSONB, rétention_jours INT NULL, créé_le)
 roles        (id UUID PK, nom TEXT UNIQUE, permissions JSONB, par_défaut BOOLEAN)
@@ -281,7 +282,12 @@ Index : `tickets(group_id, statut)`, `tickets(agent_id)`, `tickets(demandeur_id)
 ## 11. API REST (endpoints principaux)
 
 ```
-POST   /api/auth/login              → échange code Auth0 → session
+POST   /api/auth/register           → créer un compte (email + mdp)
+POST   /api/auth/login              → login → access JWT (15 min) + refresh token (7 j)
+POST   /api/auth/refresh            → renouveler l'access token
+POST   /api/auth/logout             → révoquer le refresh token
+POST   /api/auth/forgot-password    → envoie un lien de reset par email (Brevo)
+POST   /api/auth/reset-password     → reset avec token
 GET    /api/auth/me                 → profil + rôles + groupes
 POST   /api/auth/magic-link/verify  → vérifier token magic → accès externe
 POST   /api/auth/magic-link/request → "retrouver mes tickets" par email
@@ -331,10 +337,11 @@ GET    /api/notifications/stream    → SSE (notifications temps réel)
 | Threading | `Message-ID` / `In-Reply-To` — réponse = commentaire, nouvel email = nouveau ticket |
 | Sécurité | SPF/DKIM/DMARC vérifiés, rate limiting par expéditeur |
 
-### 12.2 Auth0
-- MVP : Database Connection (email + mdp)
-- V1.1 : SSO OIDC/SAML entreprise + 2FA TOTP (Admin, Agent N2)
-- Magic link géré côté app (hors Auth0)
+### 12.2 Authentification (interne, gratuite)
+- MVP : email + mot de passe stocké hashé (bcrypt, cost 12), JWT signé (HS256, secret en env) — access 15 min + refresh 7 j stocké hashé en BDD
+- Mot de passe oublié : token signé envoyé par email (Brevo), expire 1h
+- V1.1 : 2FA TOTP (Admin, Agent N2) + SSO OIDC/SAML entreprise (Keycloak ou équivalent) si besoin
+- Magic link géré côté app (séparé du login)
 
 ### 12.3 Teams (V1.1)
 Bot/app : commande `/ticket` ou carte adaptative → crée un ticket ; notifications push dans un canal.
@@ -361,7 +368,7 @@ Bot/app : commande `/ticket` ou carte adaptative → crée un ticket ; notificat
 | Back | Node.js + Express + TypeScript |
 | BDD | PostgreSQL 16 + full-text search |
 | Temps réel | SSE (Server-Sent Events) |
-| Auth | Auth0 (Database Connection MVP, OIDC V1.1) |
+| Auth | Interne : bcrypt + JWT (gratuit, aucune dépendance). SSO en V1.1 si besoin |
 | Email | Brevo (envoi UE + inbound webhook) |
 | Stockage PJ | S3 compatible UE (Scaleway/OVH) |
 | Hébergement | Cloud UE — région France (OVH/Scaleway/Hetzner), sauvegardes BDD quotidiennes |

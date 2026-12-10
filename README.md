@@ -8,7 +8,7 @@ Application web de ticketing généraliste (support interne & externe).
 - **Back** : Node.js + Express + TypeScript
 - **BDD** : PostgreSQL (full-text search)
 - **Temps réel** : SSE (Server-Sent Events)
-- **Auth** : Auth0 (OIDC)
+- **Auth** : interne (bcrypt + JWT), gratuit — aucun service externe
 - **Email** : Brevo (envoi) + inbound webhook (réception)
 - **i18n** : FR / EN
 

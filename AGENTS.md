@@ -24,4 +24,4 @@ docker compose up    # PostgreSQL local sur 5432
 
 ## Stack
 
-React 18 + Vite (front) · Node.js + Express (back) · PostgreSQL · SSE · Auth0 · Brevo · i18n FR/EN.
+React 18 + Vite (front) · Node.js + Express (back) · PostgreSQL · SSE · Auth interne (bcrypt + JWT, gratuit) · Brevo · i18n FR/EN.
